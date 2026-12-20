@@ -297,8 +297,7 @@ through Claude Code) working under my direction:
 
 - **What I did:** I defined the idea (an AI workforce that prepares the work while I keep every decision), the roles
   and how they report to me, the governance rules (what each role may read, what needs my approval, what can never be
-  done on its own), and the Boardroom's meeting format. I reviewed the interface, tried each flow and decided what to
-  keep, change or drop.
+  done on its own), and the Boardroom's meeting format. I decided what to keep, change or drop.
 - **What Claude did:** most of the code (the Python agent tools, the web interface, the macOS app and the tests),
   written to my requirements and revised until I approved it. The source files record my requests and approvals in
   their comments, with dates.
