@@ -1,0 +1,15 @@
+{
+ "enabled": false,
+ "runs_per_day": 40,
+ "max_participants": 8,
+ "second_round_max": 4,
+ "answerers_max": 3,
+ "member_meetings_per_day": 2,
+ "cards_per_day": 3,
+ "budget_usd": 3,
+ "timeout_seconds": 480,
+ "attempts": 2,
+ "retry_wait_seconds": 60,
+ "note": "The Boardroom (Thu Dec 17, 2026): the switch and limits for meeting runs (02_Workforce/tools/boardroom.py). runs_per_day counts every run, including ones that failed. Each run is read-only and is limited to budget_usd. Switched on Thu Dec 17, 2026 for the founder’s Boardroom request (“Implement and test the entire system, then organize our first official board meeting”).",
+ "public_copy_note": "Public copy: switched off by default, so nothing starts a Claude run until you turn it on."
+}

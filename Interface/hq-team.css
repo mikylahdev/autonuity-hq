@@ -1,0 +1,84 @@
+/*
+AUTONUITY HQ · your workforce · Sun Dec 13, 2026.
+Layered on hq.css and hq-facelift.css, which stay unchanged. Same colours, glass, chips, nodes and type.
+*/
+.tm-banner{position:relative;z-index:3;margin:18px 0 0;padding:12px 18px;border:1px dashed rgba(224,248,255,.6);border-radius:14px;background:rgba(224,248,255,.07);color:var(--white);font-size:14px}
+.tm-banner a{color:var(--blue)}
+
+/* Org chart: you, the reviewers, the Chief of Staff, then each department as a lane */
+.tm-org{display:grid;gap:18px}
+.tm-top{display:flex;justify-content:center}
+.tm-top .node{max-width:360px}
+.tm-row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.tm-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tm-lane{display:grid;align-content:start;gap:10px;padding:12px;border:1px dashed rgba(224,248,255,.18);border-radius:18px}
+.tm-lane .org-lane-t{margin:2px 4px}
+.tm-direct{border-style:solid;border-color:rgba(224,248,255,.22)}
+.tm-flat{display:grid;gap:10px}
+.tm-direct .tm-flat{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tm-sub{display:grid;gap:10px;margin-left:16px;padding-left:12px;border-left:1.5px solid rgba(var(--ib),.28)}
+.tm-node{padding:11px 13px}
+.tm-node .node-name{font-size:14px}
+.tm-node .node-state{font-size:12px}
+.tm-node.is-awaiting{border-color:rgba(224,248,255,.6)}
+.tm-cos{border-color:rgba(var(--ib),.45)}
+
+/* Profiles, composers and the Inbox */
+.tm-compose{margin-top:18px}
+.tm-compose textarea,.tm-compose input,.tm-compose select{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line-2);border-radius:12px;background:rgba(1,8,25,.45);color:var(--ink);font:inherit;font-size:14px}
+.tm-compose textarea{resize:vertical;min-height:64px}
+.tm-compose textarea:focus,.tm-compose input:focus,.tm-compose select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.tm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tm-actions .btn{min-height:32px;padding:0 12px;font-size:13px}
+.tm-delegate{display:inline-flex;gap:6px;align-items:center}
+.tm-delegate select{width:auto;max-width:220px;padding:6px 10px;border-radius:999px;font-size:12.5px}
+.tm-new{padding-top:18px;border-top:1px solid rgba(var(--ib),.12)}
+.tm-new h3{margin-top:0}
+.tm-new-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1.4fr);gap:8px 10px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--ink-3)}
+.tm-thread{margin:0 0 12px;border:1px solid rgba(224,248,255,.16);border-radius:var(--r-md);background:rgba(224,248,255,.035)}
+.tm-thread[open]{border-color:rgba(224,248,255,.3)}
+.tm-thread.is-unread .row-t::after{content:" ●";color:var(--blue)}
+.tm-thread summary{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;cursor:pointer;list-style:none}
+.tm-thread summary::-webkit-details-marker{display:none}
+.tm-thread summary > .sig{margin-top:6px}
+.tm-thread .tm-compose{margin:0;padding:0 16px 16px}
+.tm-msgs{padding:0 16px}
+.tm-msg{margin:0 0 12px;padding:2px 0 2px 12px;border-left:2px solid rgba(var(--ib),.4)}
+.tm-msg.is-you{border-left-color:var(--white)}
+.card .tm-msg p{margin:0 0 6px}
+.tm-msg-h{font-size:12.5px;color:var(--ink-3)}
+.tm-msg-h b{color:var(--white)}
+.tm-msg-k{font-size:13px}
+.card .tm-msg-b{color:var(--ink)}
+.card .tm-msg-b ul,.card .tm-msg-b ol{margin:0 0 8px;padding-left:1.3em}
+.card .tm-msg-b li{margin:0 0 4px}
+.card .tm-msg-b hr{border:0;border-top:1px solid var(--line, rgba(127,127,127,.25));margin:10px 0}
+.card .tm-msg-b code{font-size:.92em}
+
+/* Approval items from the queue */
+.tm-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:12px 0 4px}
+.tm-facts dt{font:600 10.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.tm-facts dd{margin:4px 0 0;font-size:13.5px;color:var(--ink)}
+.tm-facts a{color:var(--blue)}
+.tm-draft{margin:10px 0 0}
+.tm-draft summary{cursor:pointer;font-size:13px;color:var(--blue)}
+/* Earlier versions of an approval item (Dec 15, first-use check C3): for comparison only */
+.tm-earlier > .tm-draft{margin-left:12px}
+.tm-earlier .tm-facts{grid-template-columns:minmax(0,1fr)}
+.tm-earlier-n{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.tm-earlier del,.tm-earlier ins{border-radius:4px;padding:0 2px}
+.tm-earlier del{text-decoration:line-through;color:var(--ink-3)}
+.tm-earlier ins{text-decoration:none;color:var(--white);background:rgba(128,212,247,.24)}
+.tm-draft pre{max-height:340px;overflow:auto;margin:10px 0 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(1,8,25,.5);font:12.5px/1.55 var(--mono);white-space:pre-wrap;color:var(--ink)}
+
+/* Pipeline table */
+.tm-scroll{overflow-x:auto;margin:0 -4px}
+.tm-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.tm-table th{padding:8px 10px;text-align:left;font:600 10.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line-2);white-space:nowrap}
+.tm-table td{padding:11px 10px;vertical-align:top;border-bottom:1px solid rgba(var(--ib),.1);color:var(--ink-2)}
+.tm-table td b{color:var(--white);font-weight:600}
+.tm-src{display:block;margin-top:3px;font-size:12px;color:var(--ink-3)}
+.figs.tm-measures{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+@media (max-width:1120px){.tm-lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.figs.tm-measures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.tm-lanes,.tm-row2,.tm-facts{grid-template-columns:minmax(0,1fr)}.tm-new-row{grid-template-columns:minmax(0,1fr)}}

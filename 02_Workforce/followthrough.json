@@ -1,0 +1,8 @@
+{
+ "enabled": false,
+ "timeout_seconds": 480,
+ "budget_usd": 3,
+ "approved": "Thu Dec 17, 2026, the founder's words: \"for the approvals i simply want to be able to press a button confirm or not confirm or change within HQ i do not want to have to come here to tell you to approve things, I want the entire workflow to happen within the HQ Interface\".",
+ "note": "Switch: with enabled true, the HQ app starts followthrough.py after each Confirm, Not confirm or Change you press in Approvals. It finishes only what that card says, inside the HQ: it records your decision, adds a task, installs the prepared documents (earlier copies kept in Previous), asks one team member to read and report, or prepares a revised version after a Change. It never sends, publishes, pays or deletes. Set enabled to false to stop it; your decisions are still recorded. timeout_seconds: time limit per run; budget_usd: the most one run may use of the Claude plan, as the claude command counts it.",
+ "public_copy_note": "Public copy: switched off by default, so nothing starts a Claude run until you turn it on."
+}

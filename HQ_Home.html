@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today · AUTONUITY™ HQ</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#091E30">
+<link rel="icon" href="01_Company_Brain/Brand_Assets/Icons/hq-favicon.ico?v=3" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="01_Company_Brain/Brand_Assets/Icons/hq-favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="01_Company_Brain/Brand_Assets/Icons/hq-favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="01_Company_Brain/Brand_Assets/Icons/hq-apple-touch-icon.png?v=3">
+
+<script>
+/* Apply the saved ambience before the first paint (Full, Calm or Off; Off by default with macOS Reduce motion) */
+(function () { var d = document.documentElement, m = null; try { m = localStorage.getItem('eai-hq-ambience'); } catch (e) {}
+d.dataset.ambience = (m === 'full' || m === 'calm' || m === 'off') ? m : ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'off' : 'full'); })();
+</script>
+<link rel="stylesheet" href="Interface/hq.css?v=3">
+<link rel="stylesheet" href="Interface/hq-facelift.css?v=1">
+<link rel="stylesheet" href="Interface/hq-team.css?v=2">
+<link rel="stylesheet" href="Interface/hq-inbox.css?v=4">
+<link rel="stylesheet" href="Interface/hq-drafts.css?v=1">
+<link rel="stylesheet" href="Interface/hq-boardroom.css?v=5">
+<link rel="stylesheet" href="Interface/hq-presentation.css?v=4">
+<link rel="stylesheet" href="Interface/hq-income.css?v=3">
+<link rel="stylesheet" href="Interface/hq-sponsorship.css?v=1">
+<link rel="stylesheet" href="Interface/hq-today.css?v=3">
+<link rel="stylesheet" href="Interface/hq-briefing.css?v=1">
+<link rel="stylesheet" href="Interface/hq-client-pipeline.css?v=2">
+<link rel="stylesheet" href="Interface/hq-decide.css?v=2">
+<link rel="stylesheet" href="Interface/hq-ops.css?v=8">
+<link rel="stylesheet" href="Interface/hq-costs.css?v=1">
+<link rel="stylesheet" href="Interface/hq-scenery.css?v=1">
+<style>
+/* Your AUTONUITY logo in the Library's brand card (Sat Dec 12, 2026): the full card width, and on phones out to the card's edges, so its definition stays readable. */
+.marks .logo-full{display:block;border-radius:14px}
+.marks .logo-full img{width:100%;border-radius:14px}
+@media (max-width:760px){.marks .logo-full{margin:0 -20px}.marks .logo-full img{border-radius:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div id="launch" class="launch" aria-hidden="true">
+  <div class="launch-stage">
+    <span class="launch-halo"></span>
+    <img class="launch-mark" src="01_Company_Brain/Brand_Assets/Icons/hq-mark-512.png" alt="" width="512" height="512">
+    <svg class="launch-ring" viewBox="0 0 100 100"><rect x=".5" y=".5" width="99" height="99" pathLength="100"/></svg>
+  </div>
+  <p class="launch-line" style="margin-bottom:6px;font-size:15px;letter-spacing:.42em;color:var(--white)">AUTONUITY</p>
+  <p class="launch-line">Understand. Question. Use thoughtfully.</p>
+  <div class="launch-bar"><i></i></div>
+  <p class="launch-skip">Click or press any key to enter</p>
+</div>
+
+<div class="shell">
+  <aside class="side" aria-label="Headquarters">
+    <a class="brand" href="#today">
+      <span class="brand-mark"><span class="halo" aria-hidden="true"></span><img src="01_Company_Brain/Brand_Assets/Icons/hq-mark-192.png" alt="" width="44" height="44"></span>
+      <span><span class="brand-name">AUTONUITY<sup>™</sup></span><span class="brand-sub">Headquarters</span></span>
+    </a>
+    <nav class="nav" aria-label="HQ areas">
+      <span class="nav-ind" aria-hidden="true"></span>
+      <ol>
+        <li><a href="#today"><span class="n">01</span>Today</a></li>
+        <li><a href="#focus"><span class="n">02</span>Focus</a></li>
+        <li><a href="#approvals"><span class="n">03</span>Approvals<span class="count" data-waiting-badge><span data-waiting-count>3</span><span class="vh"> waiting for you</span></span></a></li>
+        <li><a href="#team"><span class="n">04</span>Team</a></li>
+        <li><a href="#inbox"><span class="n">05</span>Inbox<span class="count ib-count" data-inbox-badge hidden><span data-inbox-unread>0</span><span class="vh"> unread</span></span></a></li>
+        <li><a href="#pipeline"><span class="n">06</span>Pipeline</a></li>
+        <li><a href="#library"><span class="n">07</span>Library</a></li>
+        <li><a href="#finance"><span class="n">08</span>Finance</a></li>
+        <li><a href="#governance"><span class="n">09</span>Governance</a></li>
+        <li><a href="#sponsorships"><span class="n">10</span>Sponsorships &amp; Partnerships</a></li>
+        <li><a href="#drafts"><span class="n">11</span>Drafts</a></li>
+        <li><a href="#boardroom"><span class="n">12</span>Boardroom<span class="count br-count" data-br-badge hidden><span data-br-count>0</span><span class="vh"> meetings ready for you</span></span></a></li>
+        <li><a href="#launch"><span class="n">13</span>Launch Readiness</a></li>
+        <li><a href="#health"><span class="n">14</span>System Health</a></li>
+      </ol>
+    </nav>
+    <div class="side-foot">
+      <p>Fictional sample data</p>
+      <p>Updated <span data-updated>Tue Dec 8</span> by your Chief of Staff</p>
+      <p class="os-note">Reduce motion is on in macOS, so the HQ stays still.</p>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <header class="topbar">
+      <p class="crumb"><b id="crumb-code">01</b><i aria-hidden="true"></i><span id="crumb-name">Today</span></p>
+      <div class="tools">
+        <span class="pill" title="When your Chief of Staff last updated this HQ"><span class="dot" aria-hidden="true"></span><span data-fresh>Updated today</span></span>
+        <a class="pill pill-launch" href="#launch" data-launch-pill hidden></a>
+        <a class="pill pill-wait" href="#approvals" data-waiting-badge><span class="ping" aria-hidden="true"></span><span><b data-waiting-count>3</b> waiting for you</span></a>
+        <span class="seg-wrap"><span id="amb-label">Ambience</span>
+          <span class="seg" role="group" aria-labelledby="amb-label" data-ambience-control>
+            <button type="button" data-mode="full" aria-pressed="true">Full</button>
+            <button type="button" data-mode="calm" aria-pressed="false">Calm</button>
+            <button type="button" data-mode="off" aria-pressed="false">Off</button>
+          </span>
+        </span>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+      
+      <section class="view" id="view-today" aria-labelledby="h-today">
+        <div class="hero">
+          <div class="reveal">
+            <p class="eyebrow" data-today-date>Monday, December 7, 2026</p>
+            <h1 id="h-today" tabindex="-1"><span data-greeting>Good morning</span>, <span class="name" data-founder>Mikylah</span>.</h1>
+            
+            <p class="lede">AUTONUITY helps people of all ages understand AI and emerging autonomous technologies.</p>
+            <div class="hero-next" data-milestone hidden>
+              <p class="hero-next-l">Next milestone</p>
+              <p class="hero-next-t"><time data-ms-date></time><span class="hero-next-what"> — <span data-ms-what></span></span></p>
+              <p class="hero-next-d" data-ms-detail></p>
+            </div>
+            <p class="hero-note">Nothing goes public without your approval.</p>
+            <p class="stale" data-stale role="status" hidden></p>
+          </div>
+          <figure class="hero-mark reveal"><span class="halo" aria-hidden="true"></span><img src="01_Company_Brain/Brand_Assets/Icons/hq-mark-512.png" alt="AUTONUITY: the North Star symbol" width="512" height="512"></figure>
+        </div>
+        
+        <section class="glass card ceo-card" data-ceo aria-labelledby="h-ceo"><h2 class="ceo-say" id="h-ceo">Reading your HQ records…</h2></section>
+        
+        <section class="glass card bf-card" data-briefing aria-labelledby="h-brief">
+          <p class="eyebrow">Since your last visit</p>
+          <h2 class="bf-say" id="h-brief" data-bf-say>Reading your HQ records…</h2>
+          <ul class="bf-rows" data-bf-rows></ul>
+          <p class="bf-foot" data-bf-foot></p>
+        </section>
+        
+        <section class="glass card td-simple" data-today-simple aria-labelledby="h-simple">
+          <p class="eyebrow">Today</p>
+          <h2 class="td-say" id="h-simple" data-td-say>Your priorities for today.</h2>
+          <div data-td-body></div>
+          <div class="td-foot">
+            <p class="td-glance"><a href="#approvals">Waiting for your decision: <b data-waiting-count>0</b></a><a href="#inbox">Unread messages: <b data-inbox-unread>0</b></a></p>
+            <button class="btn btn-ghost" type="button" data-td-full aria-expanded="true"><span>View the full business overview</span></button>
+          </div>
+        </section>
+        <ul class="kpis" aria-label="At a glance">
+          <li class="glass kpi"><span class="kpi-v">Jan 1</span><span class="kpi-l">launch target, 2027 · tested capabilities only · only with your approval</span></li>
+          <li class="glass kpi"><span class="kpi-v"><span data-count="waiting">3</span></span><span class="kpi-l">waiting for your decision</span></li>
+          <li class="glass kpi"><span class="kpi-v"><span class="unit">C$</span><span data-count="spend">0</span></span><span class="kpi-l">new monthly spending · <span data-cap-kpi>of your C$100 cap</span></span></li>
+          <li class="glass kpi"><span class="kpi-v"><span data-count="agents">1</span><small data-of="agents">of 24</small></span><span class="kpi-l">roles in service on your team</span></li>
+        </ul>
+        <div class="grid">
+          <section class="glass card span-12" aria-labelledby="h-road">
+            <div class="card-head"><div><p class="eyebrow">North Star 2027</p><h2 id="h-road">From Phase 1 to the reviewed pilot</h2></div><a class="more" href="#focus">The whole road <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+            <div class="road" data-road="today"></div>
+          </section>
+          <section class="glass card span-7" aria-labelledby="h-wait">
+            <div class="card-head"><div><p class="eyebrow">Human Approval Centre</p><h2 id="h-wait">Waiting for you</h2></div><a class="more" href="#approvals">Approvals <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+            <ul class="apprs" data-approvals="mini"></ul>
+          </section>
+          <section class="glass card span-5" aria-labelledby="h-glance">
+            <div class="card-head"><div><p class="eyebrow">Team</p><h2 id="h-glance">Who is doing what</h2></div><a class="more" href="#team">Org chart <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+            <ul class="rows" data-team-glance></ul>
+          </section>
+          <section class="glass card span-7" aria-labelledby="h-activity">
+            <div class="card-head"><div><p class="eyebrow">Activity</p><h2 id="h-activity">From the action log</h2></div><a class="more" href="#governance">Full log <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+            <ul class="feed" data-feed data-limit="6"></ul>
+          </section>
+          <section class="glass card span-5" aria-labelledby="h-week">
+            <div class="card-head"><div><p class="eyebrow">Focus</p><h2 id="h-week">Your priorities this week</h2></div></div>
+            <ol class="steps" data-priorities></ol>
+          </section>
+          
+          <section class="glass card span-7" aria-labelledby="h-team-msgs">
+            <div class="card-head"><div><p class="eyebrow">Inbox</p><h2 id="h-team-msgs">Messages from your team</h2></div><a class="more" href="#inbox">Inbox <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+            <ul class="rows" data-team-inbox-mini></ul>
+          </section>
+          <section class="glass card span-5" aria-labelledby="h-deadlines">
+            <div class="card-head"><div><p class="eyebrow">Deadlines</p><h2 id="h-deadlines">Coming up</h2></div></div>
+            <ul class="rows" data-deadlines></ul>
+            <div data-weekly></div>
+          </section>
+        </div>
+        
+        <section class="glass fl-philosophy" aria-labelledby="h-philosophy">
+          <h2 class="eyebrow" id="h-philosophy">Our philosophy</h2>
+          <p class="fl-entry"><dfn class="fl-word">autonuity</dfn> <span class="fl-pos">(noun)</span></p>
+          <p class="fl-def">The ability to understand, question and use autonomous technologies thoughtfully.</p>
+          <div class="fl-band">
+            <p class="fl-band-l" id="fl-band-l">In the draft curriculum</p>
+            <div class="fl-band-win" role="group" aria-labelledby="fl-band-l">
+              <div class="fl-band-move">
+                <ul>
+                  <li><span>Youth · 02</span>Fairness and human rights</li>
+                  <li><span>Foundations · 01</span>Agentic architecture</li>
+                  <li><span>Senior · 03</span>Fraud and impersonation</li>
+                  <li><span>Kids · 05</span>Stop, check, ask</li>
+                  <li><span>Professional · 03</span>Privacy and security</li>
+                  <li><span>Junior · 02</span>Truth and evidence</li>
+                  <li><span>Youth · 03</span>Deepfakes and misinformation</li>
+                  <li><span>Foundations · 04</span>Human oversight and evaluation</li>
+                  <li><span>Senior · 05</span>Human agency and independence</li>
+                  <li><span>Professional · 04</span>Agent operations and oversight</li>
+                  <li><span>Junior · 06</span>Responsible digital citizenship</li>
+                  <li><span>Kids · 03</span>Fairness and kindness</li>
+                </ul>
+                <ul aria-hidden="true">
+                  <li><span>Youth · 02</span>Fairness and human rights</li>
+                  <li><span>Foundations · 01</span>Agentic architecture</li>
+                  <li><span>Senior · 03</span>Fraud and impersonation</li>
+                  <li><span>Kids · 05</span>Stop, check, ask</li>
+                  <li><span>Professional · 03</span>Privacy and security</li>
+                  <li><span>Junior · 02</span>Truth and evidence</li>
+                  <li><span>Youth · 03</span>Deepfakes and misinformation</li>
+                  <li><span>Foundations · 04</span>Human oversight and evaluation</li>
+                  <li><span>Senior · 05</span>Human agency and independence</li>
+                  <li><span>Professional · 04</span>Agent operations and oversight</li>
+                  <li><span>Junior · 06</span>Responsible digital citizenship</li>
+                  <li><span>Kids · 03</span>Fairness and kindness</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      
+      <section class="view" id="view-focus" aria-labelledby="h-focus" hidden>
+        <header class="view-head reveal"><p class="eyebrow">02 · Focus</p><h1 id="h-focus" tabindex="-1">One thing at a time</h1><p class="lede">Your next action first. Then this week’s priorities, your Week 0 essentials, and your 2027 roadmap.</p></header>
+        <div class="grid">
+          <section class="glass card span-12" aria-labelledby="h-next">
+            <p class="eyebrow" id="h-next">Your next action</p>
+            <div class="next-row"><div data-next></div><a class="btn btn-primary" href="#approvals">Open your approvals</a></div>
+          </section>
+          <section class="glass card span-7" aria-labelledby="h-w0">
+            <div class="card-head"><div><p class="eyebrow">Week 0 · the essentials</p><h2 id="h-w0">About 1 hour, by Friday, December 18</h2></div></div>
+            <div class="meter" data-week0-progress>
+              <div class="meter-top"><span data-w0-left>About 67 min left</span><b><span data-w0-done>0</span> <small>/ <span data-w0-total>6</span></small></b></div>
+              <div class="meter-bar" role="progressbar" aria-label="Week 0 tasks done" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i data-v="0"></i></div>
+            </div>
+            <ul class="checks" data-week0></ul>
+            <p class="muted" style="margin:14px 0 0">Ticks you make here are saved only on this Mac. Tell me in a session and I’ll record them.</p>
+          </section>
+          <section class="glass card span-5" aria-labelledby="h-prio">
+            <div class="card-head"><div><p class="eyebrow">This week</p><h2 id="h-prio">Your priorities</h2></div></div>
+            <ol class="steps" data-priorities></ol>
+          </section>
+          <section class="glass card span-12" aria-labelledby="h-ninety">
+            <div class="card-head"><div><p class="eyebrow">Your 2027 roadmap</p><h2 id="h-ninety">Targets, not promises: public only when you approve</h2></div></div>
+            <div class="road" data-road="all"></div>
+          </section>
+          <section class="glass card span-6" aria-labelledby="h-order">
+            <div class="card-head"><div><p class="eyebrow">2027 · North Star</p><h2 id="h-order">What comes first</h2></div></div>
+            <ol class="path" data-order></ol>
+          </section>
+          <section class="glass card span-6" aria-labelledby="h-rhythm">
+            <div class="card-head"><div><p class="eyebrow">Your rhythm</p><h2 id="h-rhythm">About one hour a day</h2></div></div>
+            <div data-rhythm></div>
+            <p class="muted" style="margin:16px 0 0">A target, not an obligation.</p>
+          </section>
+        </div>
+      </section>
+
+      
+      <section class="view" id="view-approvals" aria-labelledby="h-approvals" hidden>
+        <header class="view-head reveal"><p class="eyebrow">03 · Approvals</p><h1 id="h-approvals" tabindex="-1">Your approval inbox</h1><p class="lede">Nothing external happens without your go. Decide each card here, in your HQ app: approve it, decline it or ask for a revision. Defer it, ask a question or take it to the Boardroom when you need more. Each decision is recorded with the time, and your team finishes the rest in the HQ.</p></header>
+        <div class="grid">
+          <section class="glass card span-12" aria-labelledby="h-waiting">
+            <div class="card-head"><div><p class="eyebrow">Waiting for you</p><h2 id="h-waiting">Decisions waiting for you</h2></div></div>
+            <ul class="apprs" data-approvals="full"></ul>
+          </section>
+          <section class="glass card span-12" aria-labelledby="h-team-inbox">
+            <div class="card-head"><div><p class="eyebrow">Inbox · two-way</p><h2 id="h-team-inbox">Talk to your team</h2></div><a class="more" href="#inbox">Inbox <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+            <p class="muted" style="margin:0">Since Mon Dec 14 your conversations with your team have their own place, <a href="#inbox">Inbox</a>, next to Team in the menu: one person, a group or a whole department. Your decisions on your team’s requests stay here.</p>
+          </section>
+          
+          <section class="glass card span-12" aria-labelledby="h-dc-history">
+            <div class="card-head"><div><p class="eyebrow">Decision Centre · history</p><h2 id="h-dc-history">Every decision, with its dates, documents and outcome</h2></div></div>
+            <div data-dc-history></div>
+          </section>
+          <section class="glass card span-7" aria-labelledby="h-decided">
+            <div class="card-head"><div><p class="eyebrow">Decided</p><h2 id="h-decided">Your decisions</h2></div></div>
+            <ul class="rows" data-decided></ul>
+            <h3>Your team’s queue: in review and decided</h3>
+            <ul class="rows" data-gate-review></ul>
+          </section>
+          <section class="glass card span-5" aria-labelledby="h-how">
+            <div class="card-head"><div><p class="eyebrow">How it works</p><h2 id="h-how">Your go, every time</h2></div></div>
+            <ul class="ticks">
+              <li>Each request says what will happen, what it costs and what could go wrong.</li>
+              <li>You press <b>Confirm</b>, <b>Not confirm</b> or <b>Change</b> in your HQ app. The app records it with the time, bound to the card’s exact version.</li>
+              <li><b>Change</b> asks for a new version in your words; it comes back here. An earlier version can never be confirmed.</li>
+              <li>A Confirm puts in only what the card prepared, only if nothing changed since, and keeps the earlier copies.</li>
+              <li>In a browser this page only shows the cards: decisions are made in your HQ app. No chat session can make one for you.</li>
+              <li>Your team’s requests pass <span data-role-name="rules">Kendall</span> (Rules) and then <span data-role-name="judge">Harper</span> (Independent Judge) before they reach you. Neither can approve for you.</li>
+              <li>Each card shows its version and code. A changed recipient, text, cost or scope gets a new code, and your team’s requests get new reviews.</li>
+              <li>External actions are switched off: anything you approve, you send yourself.</li>
+              <li>Requests are files in <code>13_Human_Approval_Centre/Queue</code>, decision cards in <code>13_Human_Approval_Centre/Decisions</code>; your conversations with the team are in <code>13_Human_Approval_Centre/Inbox</code>.</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      
+      <section class="view" id="view-team" aria-labelledby="h-team" hidden>
+        <header class="view-head reveal"><p class="eyebrow">04 · Team</p><h1 id="h-team" tabindex="-1">Human-led, agent-powered</h1><p class="lede">Your 23 roles, with you at the top. Select anyone to see their name, job, status, last verified run and schedule, and to assign work, message, rename or pause them. In the real HQ every signal is a real state; in this public copy every state is sample data.</p></header>
+        <div class="grid">
+          <section class="glass card span-8" aria-labelledby="h-org">
+            <div class="card-head"><div><p class="eyebrow">Organization</p><h2 id="h-org">Who reports to whom</h2></div></div>
+            <div class="tm-org" data-team-org></div>
+          </section>
+          <section class="glass card span-4" aria-live="polite" data-team-detail></section>
+          <section class="glass card span-12" aria-labelledby="h-dir">
+            <div class="card-head"><div><p class="eyebrow">Directory</p><h2 id="h-dir">Everyone on your team, by name</h2></div><a class="more" href="#inbox">Inbox <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+            <ul class="ib-dir" data-team-directory></ul>
+            <p class="muted" style="margin:16px 0 0">Names come from your team’s registry, so a rename shows everywhere at once. </p>
+          </section>
+          <section class="glass card span-12" aria-labelledby="h-key">
+            <div class="card-head"><div><p class="eyebrow">Key</p><h2 id="h-key">What each signal means</h2></div></div>
+            <ul class="key">
+              <li><span class="key-swatch"><span class="sig sig-working" aria-hidden="true"></span></span><span><b>Working now</b><span class="d">Pulses only while an agent is truly working, and only while the snapshot is under 30 minutes old</span></span></li>
+              <li><span class="key-swatch"><span class="sig sig-awaiting" aria-hidden="true"></span></span><span><b>Waiting for you</b><span class="d">A request or a message needs your decision</span></span></li>
+              <li><span class="key-swatch"><span class="sig sig-ready" aria-hidden="true"></span></span><span><b>In service</b><span class="d">Set up and verified by a real run. Agents work only when you or your Chief of Staff assign work, or on a schedule you switch on</span></span></li>
+              <li><span class="key-swatch"><span class="sig sig-setup" aria-hidden="true"></span></span><span><b>Ready, or manual</b><span class="d">Set up but not run yet, or a manual workflow until a connection exists</span></span></li>
+              <li><span class="key-swatch"><span class="sig sig-later" aria-hidden="true"></span></span><span><b>Later, off or paused</b><span class="d">Activated only on a proven need with your approval, kept off on purpose, or paused by you</span></span></li>
+              <li><span class="key-swatch"><svg viewBox="0 0 46 10" aria-hidden="true"><path class="l-active" d="M2 5H44"/></svg></span><span><b>Collaborating now</b><span class="d">Moving light between two agents that are working together</span></span></li>
+              <li><span class="key-swatch"><svg viewBox="0 0 46 10" aria-hidden="true"><path class="l-awaiting" d="M2 5H44"/></svg></span><span><b>Waiting on you</b><span class="d">A breathing line to you while work waits for your decision</span></span></li>
+              <li><span class="key-swatch"><svg viewBox="0 0 46 10" aria-hidden="true"><path class="l-setup" d="M2 5H44"/></svg></span><span><b>Planned</b><span class="d">A reporting line that starts at a setup session</span></span></li>
+              <li><span class="key-swatch"><svg viewBox="0 0 46 10" aria-hidden="true"><path class="l-later" d="M2 5H44"/></svg></span><span><b>Not active yet</b><span class="d">A reporting line for a role that is not active yet</span></span></li>
+            </ul>
+            <p class="muted" style="margin:18px 0 0">After 30 minutes without an update, an agent marked as working shows when it was last active instead. The key shows what each signal looks like; it is not a status.</p>
+          </section>
+          <section class="glass card span-12" aria-labelledby="h-depts">
+            <div class="card-head"><div><p class="eyebrow">Departments</p><h2 id="h-depts">Your 16 departments and the archive</h2></div></div>
+            <ul class="depts" data-depts></ul>
+            <p class="muted" style="margin:16px 0 0">Since your team was built on Sun Dec 13, every department folder exists except 14, which opens on Dec 16; the archive (99) is still empty, and each folder fills as its team files work. Dormant ones stay dormant until you approve them.</p>
+          </section>
+          
+          <section class="glass card span-12" aria-labelledby="h-reviews">
+            <div class="card-head"><div><p class="eyebrow">Weekly reviews · from the records</p><h2 id="h-reviews">How each member’s week went</h2></div></div>
+            <div data-team-review></div>
+          </section>
+        </div>
+      </section>
+
+      
+      <section class="view" id="view-inbox" aria-labelledby="h-inbox" hidden>
+        <header class="view-head reveal"><p class="eyebrow">05 · Inbox</p><h1 id="h-inbox" tabindex="-1">Talk with your team</h1><p class="lede">Two inboxes. My Inbox is you and your team: ask, assign, get updates and decide. The Staff Inbox is your team working with one another, in full view. Nothing shows as sent or answered until it is.</p></header>
+        <div class="ib" data-inbox></div>
+      </section>
+
+      
+      <section class="view" id="view-pipeline" aria-labelledby="h-pipeline" hidden>
+        <header class="view-head reveal"><p class="eyebrow">06 · Pipeline</p><h1 id="h-pipeline" tabindex="-1">Pipeline</h1><p class="lede">Not included in this public copy. In the real HQ this area works from private business records, so it is left out of the public sample.</p></header>
+      </section>
+
+      
+      <section class="view" id="view-library" aria-labelledby="h-library" hidden>
+        <header class="view-head reveal"><p class="eyebrow">07 · Library</p><h1 id="h-library" tabindex="-1">Library</h1><p class="lede">Not included in this public copy. In the real HQ this area works from private business records, so it is left out of the public sample.</p></header>
+      </section>
+
+      
+      <section class="view" id="view-finance" aria-labelledby="h-finance" hidden>
+        <header class="view-head reveal"><p class="eyebrow">08 · Finance</p><h1 id="h-finance" tabindex="-1">Finance</h1><p class="lede">Not included in this public copy. In the real HQ this area works from private business records, so it is left out of the public sample.</p></header>
+      </section>
+
+      
+      <section class="view" id="view-governance" aria-labelledby="h-governance" hidden>
+        <header class="view-head reveal"><p class="eyebrow">09 · Governance</p><h1 id="h-governance" tabindex="-1">The rules that protect you and the brand</h1><p class="lede">Human oversight first. Agents draft, you decide, and every action is logged.</p></header>
+        <div class="grid">
+          <section class="glass card span-6" aria-labelledby="h-always">
+            <div class="card-head"><div><p class="eyebrow">Always needs your approval</p><h2 id="h-always">Nothing external without you</h2></div></div>
+            <ul class="ticks">
+              <li>Publishing or posting anything; putting a site live</li>
+              <li>Contacting anyone: customers, sponsors, speakers or partners</li>
+              <li>Any spending, subscription, account, trial, contract or terms</li>
+              <li>Registering for conferences, or booking travel or accommodation</li>
+              <li>Production deployment, sensitive access, or changing permissions, agents or schedules</li>
+              <li>Sharing confidential information; deleting or archiving records</li>
+              <li>Using your name, likeness or voice in a new way</li>
+            </ul>
+          </section>
+          <section class="glass card span-6" aria-labelledby="h-bounds">
+            <div class="card-head"><div><p class="eyebrow">Boundaries and records</p><h2 id="h-bounds">What stays protected</h2></div></div>
+            <ul class="ticks">
+              <li><b>Public:</b> no sensitive family or legal information, child-related details, private financial records or confidential customer data. No unearned credentials, endorsements or partnerships.</li>
+              <li><b>Agents:</b> draft-only, with restricted permissions and logged actions. None can grant itself authority.</li>
+              
+              <li><b>Brand:</b> only the exact official files. Sizes are made without redrawing, recolouring or stretching.</li>
+            </ul>
+          </section>
+          <section class="glass card span-12" aria-labelledby="h-honest">
+            <div class="card-head"><div><p class="eyebrow">How this HQ stays honest</p><h2 id="h-honest">Every signal is real</h2></div></div>
+            <div class="cols">
+              <ul class="ticks">
+                <li>In the real HQ, every state, number and event comes from one data file that the Chief of Staff keeps, and nothing is simulated. This public copy reads a sample file instead.</li>
+                <li>An agent pulses as working only while the snapshot is under 30 minutes old. After that, it shows when it was last active.</li>
+                <li>Moving lines appear only between agents that are working together.</li>
+              </ul>
+              <ul class="ticks">
+                <li>The approval count is the number of requests and decision cards waiting for you (sample cards in this public copy).</li>
+                <li>Targets are goals, not forecasts. Empty means empty.</li>
+                <li>The ambient background is decoration only. It never shows data.</li>
+              </ul>
+            </div>
+          </section>
+          
+          <section class="glass card span-12" aria-labelledby="h-income-roles">
+            <div class="card-head"><div><p class="eyebrow">Income model · permissions</p><h2 id="h-income-roles">Who may see what</h2></div></div>
+            <div data-income-roles></div>
+          </section>
+          <section class="glass card span-12" aria-labelledby="h-log">
+            <div class="card-head"><div><p class="eyebrow">Action log</p><h2 id="h-log">What was done, by whom and when</h2></div></div>
+            <ul class="feed" data-feed></ul>
+            <p class="muted" style="margin:16px 0 0">From Monday, December 14 the same log is also kept in <code>13_Human_Approval_Centre/Action_Log.md</code>, next to the git history.</p>
+          </section>
+        </div>
+      </section>
+
+      
+      <section class="view" id="view-sponsorships" aria-labelledby="h-sponsorships" hidden>
+        <header class="view-head reveal"><p class="eyebrow">10 · Sponsorships & Partnerships</p><h1 id="h-sponsorships" tabindex="-1">Sponsorships & Partnerships</h1><p class="lede">Not included in this public copy. In the real HQ this area works from private business records, so it is left out of the public sample.</p></header>
+      </section>
+
+      
+      <section class="view" id="view-drafts" aria-labelledby="h-drafts" hidden>
+        <header class="view-head reveal"><p class="eyebrow">11 · Drafts</p><h1 id="h-drafts" tabindex="-1">Drafts</h1><p class="lede">Not included in this public copy. In the real HQ this area works from private business records, so it is left out of the public sample.</p></header>
+      </section>
+
+      
+      <section class="view" id="view-boardroom" aria-labelledby="h-boardroom" hidden>
+        <header class="view-head reveal"><p class="eyebrow">12 · Boardroom</p><h1 id="h-boardroom" tabindex="-1">The Boardroom</h1><p class="lede">Your team meets here to plan, debate and solve problems together, on its own and with you. Enter a meeting to hear what they have done, what they recommend and what they need you to decide. In the real HQ every word comes from a real run. In this public copy the meetings are sample text, and nothing is sent or decided.</p></header>
+        <div class="br" data-boardroom></div>
+        
+        
+        <section class="glass card br-acts" id="voice-settings" aria-labelledby="h-br-voices">
+          <div class="card-head"><div><p class="eyebrow">Boardroom · Voice Settings</p><h2 id="h-br-voices">Your team’s voices</h2></div></div>
+          <div data-voices></div>
+        </section>
+        <section class="glass card br-acts" aria-labelledby="h-br-acts">
+          <div class="card-head"><div><p class="eyebrow">From your decisions</p><h2 id="h-br-acts">Commitments and their progress</h2></div></div>
+          <div data-actions></div>
+        </section>
+      </section>
+
+      
+      <section class="view" id="view-launch" aria-labelledby="h-launch" hidden>
+        <header class="view-head reveal"><p class="eyebrow">13 · Launch Readiness</p><h1 id="h-launch" tabindex="-1">Launch Readiness</h1><p class="lede">Not included in this public copy. In the real HQ this area works from private business records, so it is left out of the public sample.</p></header>
+      </section>
+
+      
+      <section class="view" id="view-health" aria-labelledby="h-health" hidden>
+        <header class="view-head reveal"><p class="eyebrow">14 · System Health</p><h1 id="h-health" tabindex="-1">System Health</h1><p class="lede">Whether the HQ is working, protected and recoverable, checked from its records. Warnings come first; each check keeps its evidence behind View Details.</p></header>
+        <div class="grid">
+          <section class="glass card span-12" aria-labelledby="h-health-now"><div class="card-head"><div><p class="eyebrow">From the records and read-only checks</p><h2 id="h-health-now">What needs attention, and every check</h2></div></div><div data-health></div></section>
+        </div>
+      </section>
+
+      <footer class="north glass" aria-label="Mission and principles">
+        <div class="north-mark"><span class="halo" aria-hidden="true"></span><img src="01_Company_Brain/Brand_Assets/Icons/hq-mark-192.png" alt="" width="64" height="64"></div>
+        <p class="mission">Understand. Question. Use thoughtfully.</p>
+        <blockquote>As intelligence evolves, ethics must remain our North Star.</blockquote>
+        <ul class="principles" aria-label="Founding principles">
+          <li><b>Ethics</b><span>Responsible decisions and measurable safeguards ahead of unchecked autonomy.</span></li>
+          <li><b>Integrity</b><span>Transparent about evidence, limitations, claims and commercial relationships.</span></li>
+          <li><b>Innovation</b><span>Useful, rigorously evaluated technology and original research.</span></li>
+          <li><b>Humanity</b><span>People, dignity, accountability and accessibility at the centre.</span></li>
+        </ul>
+        <p class="fine">AUTONUITY™ · autonuity.ai · Private headquarters, never published · Updated <span data-updated>Tue Dec 8</span> by your Chief of Staff</p>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="position:relative;z-index:2;margin:24px;padding:16px;border:1px solid #80D4F7;border-radius:12px;color:#E0F8FF">This HQ needs JavaScript to show its data. Everything stays on this Mac.</p></noscript>
+<script src="Interface/hq-data.js?v=52"></script>
+<script src="Interface/hq-core.js?v=3"></script>
+<script src="Interface/hq-workforce.js?v=1"></script>
+
+<script src="Interface/hq-team.js?v=7"></script>
+<script src="Interface/hq-decide.js?v=5"></script>
+<script src="Interface/hq-voices.js?v=1"></script>
+<script src="Interface/hq-inbox.js?v=7"></script>
+<script src="Interface/hq-boardroom.js?v=6"></script>
+<script src="Interface/hq-presentation.js?v=6"></script>
+
+<script src="Interface/hq-home.js?v=16"></script>
+<script src="Interface/hq-today.js?v=3"></script>
+<script src="Interface/hq-briefing-data.js"></script>
+<script src="Interface/hq-briefing.js?v=1"></script>
+<script src="Interface/hq-ceo.js?v=7"></script>
+
+<script src="Interface/hq-health-data.js"></script>
+<script src="Interface/hq-health.js?v=1"></script>
+<script src="Interface/hq-team-review-data.js"></script>
+<script src="Interface/hq-team-review.js?v=1"></script>
+
+<script>
+/* Sun Dec 13, 2026: the band of topics and the arc behind the symbol pause while they are off screen */
+(function () { if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-off', !e.isIntersecting); }); });
+  document.querySelectorAll('.fl-band, .hero-mark').forEach(function (el) { io.observe(el); }); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+ "format": "autonuity.voices.catalog.v1",
+ "about": "Fri Dec 18, 2026 (the founder's master upgrade, section 11, individual voices). Which of the Mac's own English voices sound feminine or masculine, the team's names by kind, and who gets a distinct voice first. 02_Workforce/tools/voices.py proposes from it; the founder's own choices are saved apart, in saved.json, only from the HQ app. A voice and its Enhanced or Premium version are one voice: two members never share it.",
+ "voices": {
+  "feminine": ["Samantha", "Ava", "Allison", "Susan", "Zoe", "Joelle", "Noelle", "Victoria", "Karen", "Catherine", "Matilda", "Moira", "Tessa", "Tara", "Veena", "Isha", "Sangeeta", "Kate", "Serena", "Stephanie", "Martha", "Fiona"],
+  "masculine": ["Daniel", "Rishi", "Aman", "Alex", "Tom", "Evan", "Nathan", "Aaron", "Oliver", "Arthur", "Lee", "Gordon"]
+ },
+ "never": ["Albert", "Agnes", "Bad News", "Bahh", "Bells", "Boing", "Bruce", "Bubbles", "Cellos", "Deranged", "Eddy", "Flo", "Fred", "Good News", "Grandma", "Grandpa", "Hysterical", "Jester", "Junior", "Kathy", "Organ", "Pipe Organ", "Princess", "Ralph", "Reed", "Rocko", "Sandy", "Shelley", "Superstar", "Trinoids", "Vicki", "Whisper", "Wobble", "Zarvox"],
+ "names": {
+  "feminine": ["Zayla", "Amara", "Priya", "Zendaya", "Vera", "Nadia", "Grace", "Maya", "Robyn", "Bianca", "Octavia"],
+  "masculine": ["Idris", "Duke", "Timothée", "Chadwick", "Solomon", "Daniel", "Edward", "Langston", "Felix"]
+ },
+ "priority": ["cos", "cro", "partnerships", "cfo", "marketing", "cx", "legal", "ethics", "security", "clo", "curriculum", "quality", "cto", "research", "admin", "inbox", "pr", "founder_brand", "assessment", "memory", "advisor", "rules", "judge", "house"],
+ "accents": {"en_US": "English (US)", "en_GB": "English (UK)", "en_AU": "English (Australia)", "en_IE": "English (Ireland)", "en_ZA": "English (South Africa)", "en_IN": "English (India)", "en_NZ": "English (New Zealand)"}
+}

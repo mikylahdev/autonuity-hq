@@ -1,0 +1,32 @@
+/* =============================================================================
+   AUTONUITY™ HQ · decision cards · v1 · Thu Dec 17, 2026
+   Confirm, Not confirm and Change on each card, in the HQ's own look (the .appr cards, buttons and chips of hq.css).
+   ============================================================================= */
+.dc-do{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
+.dc-do b{font-weight:600;color:var(--white)}
+.dc-detail p{margin:0 0 8px}
+.dc-side{min-width:150px;max-width:250px}
+.dc-acts{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.dc-change{margin-top:10px}
+.dc-change[hidden]{display:none}
+.dc-l{display:block;margin:0 0 6px;font-size:12.5px;color:var(--ink-2)}
+.dc-change textarea{box-sizing:border-box;width:100%;min-height:76px;margin:0 0 8px;padding:10px 12px;border:1px solid var(--line-2);border-radius:12px;
+  background:rgba(1,8,25,.5);color:var(--ink);font:14px/1.5 var(--sans);resize:vertical}
+.dc-change textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.dc-note{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink-3)}
+.dc-note:empty{display:none}
+.dc-state{margin:10px 0 0;font-size:13px;color:var(--ink-2)}
+.dc-n{margin:10px 0 4px;font-size:13px;color:var(--ink-2)}
+.dc-n a{color:var(--blue)}
+.dc-file + .dc-file{margin-top:12px}
+.dc-diff{max-height:300px;overflow:auto;margin:6px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(1,8,25,.5);
+  font:12.5px/1.55 var(--mono)}
+.dc-diff p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.dc-diff span[aria-hidden]{display:inline-block;width:1.4em;color:var(--ink-3)}
+.dc-add{color:var(--white);background:rgba(128,212,247,.14)}
+.dc-del{color:var(--ink-3);text-decoration:line-through}
+.dc-gap{color:var(--ink-3)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+@media (max-width:760px){
+  .dc-acts{flex-direction:row;flex-wrap:wrap}
+}

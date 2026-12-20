@@ -1,0 +1,19 @@
+/* AUTONUITY™ HQ · the night scene · v1 · Wed Dec 16, 2026
+   The founder asked for the website's background in HQ too ("i want to see that beauty everyday"): the mountain lake
+   at night from the brand guide (Option 3, chosen Mon Dec 14, 2026), copied read-only from the website into
+   01_Company_Brain/Brand_Assets/Scenery/ (see its README). It is the base of the ambience, so the Full, Calm and Off
+   setting, the glows and the vignette still work above it. Decoration only; it never shows data. */
+.amb-base{background:
+  linear-gradient(180deg,rgba(1,8,25,.42) 0%,rgba(1,8,25,.16) 30%,rgba(1,8,25,.02) 58%,rgba(1,8,25,0) 78%,rgba(1,8,25,.18) 100%),
+  url("../01_Company_Brain/Brand_Assets/Scenery/landscape-desktop-1586.jpg") 50% 100%/cover no-repeat,
+  #011021}
+@media (max-aspect-ratio:4/5){
+  .amb-base{background:
+    linear-gradient(180deg,rgba(1,8,25,.42) 0%,rgba(1,8,25,.16) 30%,rgba(1,8,25,.02) 58%,rgba(1,8,25,0) 78%,rgba(1,8,25,.18) 100%),
+    url("../01_Company_Brain/Brand_Assets/Scenery/landscape-mobile-863.jpg") 50% 100%/cover no-repeat,
+    #011021}
+}
+/* HQ's own glows and drifting lights stay, under the same Full, Calm and Off setting, but softer, so the scene's
+   own aurora and mountains show through (the website keeps its aurora faint at the edges too). */
+.amb-hues{opacity:calc(.5 * var(--amb))}
+.amb-orbs{opacity:calc(.3 * var(--amb))}

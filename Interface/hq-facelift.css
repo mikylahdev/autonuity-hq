@@ -1,0 +1,125 @@
+/*
+AUTONUITY HQ facelift, Sun Dec 13, 2026: the website's facelift, at your word ("apply the same facelift the website did, to HQ please", 07:27).
+Layered on hq.css, which stays unchanged (IP Vault evidence EAI-BG-010). Colours, logo files and slogan are unchanged.
+Typefaces (Interface/fonts/, SIL Open Font License 1.1): Archivo for wide headlines, labels and the interface; Newsreader for
+reading text and italic accents. These are the website's type system since 07:27 Sun Dec 13 (option B in its session).
+Motion: transform and opacity only, except one gradient sweep on your name as the page opens. Continuous motion is slower in Calm,
+still in Off and stops with Reduce motion. It pauses in a hidden tab and off screen.
+*/
+
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("fonts/archivo-variable.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url("fonts/newsreader-variable.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url("fonts/newsreader-italic-variable.woff2") format("woff2")}
+
+:root{
+  --sans:"Archivo",-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+  --display:"Archivo",-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+
+/* ---------- Type ---------- */
+/* Reading text in Newsreader, at the same visual size as the interface text around it (plain paragraphs only: labels, titles and notes stay in Archivo) */
+.lede,.card p:not([class]),.fl-def{font-family:var(--serif);font-size-adjust:.5}
+.hero .lede{font-size:18.5px;line-height:1.5}
+
+/* Wide headlines, like the logo's wordmark. Widths as on the website: headlines and large figures 118 %, labels and codes 125 %, the interface 100 % */
+.hero h1{font-weight:300;font-stretch:118%;letter-spacing:-.025em}
+.view-head h1{font-weight:300;font-stretch:118%;letter-spacing:-.02em}
+.card h2{font-weight:400;font-stretch:118%;letter-spacing:-.01em}
+.next-t,.north blockquote{font-weight:300;font-stretch:118%}
+.kpi-v,.fig dd,.g-center b,.dept-code,.ad-name{font-weight:300;font-stretch:118%;letter-spacing:-.02em}
+.kpi-v small{font-stretch:100%}
+.brand-name{font-weight:600;font-stretch:125%;letter-spacing:.12em}
+
+/* Labels: wide capitals; on cards, led by a short line of light */
+.eyebrow,.card h3,.crumb,.feed-day,.brand-sub,.org-lane-t{font-stretch:125%}
+.card-head .eyebrow::before,.fl-philosophy .eyebrow::before{content:"";display:inline-block;width:18px;height:1px;margin:0 10px 0 0;vertical-align:middle;background:linear-gradient(90deg,transparent,rgba(var(--ib),.95))}
+
+/* Your name in the greeting: Newsreader italic in the North Star blue, catching the light once as the page opens */
+.hero h1 .name{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;font-size:1.08em;letter-spacing:-.01em;padding:0 .08em 0 .02em;
+  background:linear-gradient(100deg,var(--blue) 0%,var(--blue) 42%,#F4FDFF 50%,var(--blue) 58%,var(--blue) 100%);background-size:260% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- The hero: its lines arrive in turn ---------- */
+.view.is-entering .hero .eyebrow,.view.is-entering .hero h1,.view.is-entering .hero .lede{animation:fl-line .95s var(--spring) both}
+.view.is-entering .hero .eyebrow{animation-delay:.04s}
+.view.is-entering .hero h1{animation-delay:.16s}
+.view.is-entering .hero .lede{animation-delay:.32s}
+.view.is-entering .hero h1 .name{animation:fl-glint 1.5s ease-out .7s both}
+@keyframes fl-line{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+@keyframes fl-glint{from{background-position:100% 0}to{background-position:0 0}}
+
+/* ---------- A slow arc of light turns behind the symbol tile, never on it ---------- */
+.hero-mark::before{content:"";position:absolute;inset:-22%;z-index:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 55%,rgba(var(--ib),.18) 66%,rgba(var(--ib),.7) 80%,rgba(244,253,255,.95) 83%,transparent 85%);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),rgba(0,0,0,.3) calc(100% - 5px),#000 calc(100% - 1.5px),transparent 100%);
+          mask:radial-gradient(closest-side,transparent calc(100% - 9px),rgba(0,0,0,.3) calc(100% - 5px),#000 calc(100% - 1.5px),transparent 100%);
+  opacity:calc(.9 * var(--amb));animation:fl-arc calc(18s * var(--spd)) linear infinite}
+@keyframes fl-arc{to{transform:rotate(1turn)}}
+
+/* ---------- Our philosophy, as a dictionary entry, with the band of topics ---------- */
+.fl-philosophy{margin:18px 0 0;padding:34px 38px 0;overflow:hidden}
+.fl-philosophy .eyebrow{margin:0}
+.fl-entry{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .45em;margin:16px 0 0}
+.fl-word{font:300 clamp(44px,9.6vw,148px)/.92 var(--display);font-stretch:118%;font-style:normal;letter-spacing:-.04em;color:var(--white)}
+.fl-pos{font:italic 400 clamp(20px,2vw,30px)/1 var(--serif);color:var(--blue)}
+.fl-def{margin:18px 0 0;max-width:30ch;font-weight:400;font-size:clamp(21px,2.3vw,30px);line-height:1.32;color:var(--white)}
+.card .fl-def,.fl-philosophy p.fl-def{color:var(--white)}
+
+.fl-band{display:flex;align-items:center;gap:20px;margin:32px -38px 0;padding:17px 0 19px;border-top:1px solid var(--line)}
+.fl-band-l{flex:none;margin:0 0 0 38px;font:600 10.5px/1.3 var(--sans);font-stretch:125%;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.fl-band-win{position:relative;flex:1;min-width:0;overflow:hidden;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.fl-band-move{display:flex;width:max-content;animation:fl-band calc(90s * var(--spd)) linear infinite}
+.fl-band-win:hover .fl-band-move,.fl-band.is-off .fl-band-move{animation-play-state:paused}
+.fl-band ul{display:flex;margin:0;padding:0;list-style:none}
+.fl-band li{position:relative;display:flex;align-items:baseline;gap:11px;padding:0 30px;white-space:nowrap;font:400 18px/1.25 var(--display);font-stretch:118%;letter-spacing:-.005em;color:var(--ink)}
+.fl-band li::after{content:"";position:absolute;right:-2px;top:50%;width:4px;height:4px;margin-top:-1px;border-radius:50%;background:rgba(var(--ib),.55)}
+.fl-band li span{flex:none;white-space:nowrap;font:600 10px/1 var(--sans);font-stretch:125%;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+@keyframes fl-band{to{transform:translate3d(-50%,0,0)}}
+
+/* The brand card: the symbol with the name as text, the way small places use it */
+.fl-lockup{display:flex;align-items:center;gap:16px;grid-column:1/-1;margin:0}
+.fl-lockup .tile{flex:none;width:76px}
+.fl-lockup b{font:600 17px/1 var(--display);font-stretch:125%;letter-spacing:.14em;color:var(--white)}
+.fl-lockup b sup{font-size:.5em;letter-spacing:0;margin-left:.15em}
+
+/* ---------- Phones and narrow windows ---------- */
+@media (max-width:760px){
+  .hero-mark::before{inset:-14%}
+  .hero .lede{font-size:17px}
+  .fl-philosophy{padding:26px 20px 0}
+  .fl-band{flex-direction:column;align-items:stretch;gap:12px;margin:26px -20px 0}
+  .fl-band-l{margin:0 20px}
+  .fl-band li{font-size:16px;padding:0 22px}
+}
+
+/* ---------- Ambience and motion rules ---------- */
+html[data-ambience="off"] .hero-mark::before{animation:none!important;opacity:.55}
+html.is-hidden .hero-mark::before,html.is-hidden .fl-band-move{animation-play-state:paused!important}
+.hero-mark.is-off::before{animation-play-state:paused}
+/* Still (Off, or Reduce motion): the topics sit in a grid, read once */
+html[data-ambience="off"] .fl-band-move{animation:none!important;display:block;width:auto}
+html[data-ambience="off"] .fl-band{flex-direction:column;align-items:stretch;gap:14px}
+html[data-ambience="off"] .fl-band-win{padding:0 38px;-webkit-mask:none;mask:none}
+html[data-ambience="off"] .fl-band ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 26px}
+html[data-ambience="off"] .fl-band ul[aria-hidden="true"]{display:none}
+html[data-ambience="off"] .fl-band li{padding:0;white-space:normal;font-size:16px}
+html[data-ambience="off"] .fl-band li::after{display:none}
+@media (max-width:760px){html[data-ambience="off"] .fl-band-win{padding:0 20px}}
+@media (prefers-reduced-motion:reduce){
+  .hero-mark::before,.view.is-entering .hero .eyebrow,.view.is-entering .hero h1,.view.is-entering .hero .lede,.view.is-entering .hero h1 .name{animation:none!important}
+  .hero h1 .name{background-position:50% 0}
+  .fl-band-move{animation:none!important;display:block;width:auto}
+  .fl-band{flex-direction:column;align-items:stretch;gap:14px}
+  .fl-band-win{padding:0 38px;-webkit-mask:none;mask:none}
+  .fl-band ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 26px}
+  .fl-band ul[aria-hidden="true"]{display:none}
+  .fl-band li{padding:0;white-space:normal;font-size:16px}
+  .fl-band li::after{display:none}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:760px){.fl-band-win{padding:0 20px}}
+@media (prefers-contrast:more){
+  .fl-band li,.fl-def{color:#fff}
+  .fl-band-l{color:var(--ink-2)}
+}

@@ -1,0 +1,118 @@
+{
+ "version": 1,
+ "updated": "2026-12-13T17:11:30-05:00",
+ "external_actions_enabled": false,
+ "external_actions_note": "Off during the build, by your instructions of Sun Dec 13. Even when on, no agent sends anything: approved items are yours to send by hand, as the HQ has done since D7.",
+ "consequential_types": [
+  "send_email",
+  "send_message",
+  "contact_lead",
+  "publish",
+  "book",
+  "spend",
+  "change_price",
+  "disclose_personal_data",
+  "delete_records",
+  "expand_access",
+  "deploy",
+  "sign_contract",
+  "register",
+  "submit_application"
+ ],
+ "internal_types": [
+  "lesson_revision",
+  "assessment_item",
+  "internal_proposal"
+ ],
+ "reviews_required": [
+  "rules",
+  "judge",
+  "founder"
+ ],
+ "founder_words_must_include": [
+  "id",
+  "code"
+ ],
+ "blocks": [
+  {
+   "id": "no-profit-label",
+   "pattern": "(?i)\\bfor[- ]profit\\b",
+   "why": "No business-model label (your words, Sun Dec 13: “do not say for profit”)."
+  },
+  {
+   "id": "no-nonprofit",
+   "pattern": "(?i)\\bnon-?profit\\b|\\bcharit(y|able)\\b",
+   "why": "AUTONUITY is never described as a nonprofit or a charity."
+  },
+  {
+   "id": "no-inc",
+   "pattern": "\\bInc\\.?(\\s|$|,)",
+   "why": "No company is registered yet, so never “Inc.”."
+  },
+  {
+   "id": "no-registered-mark",
+   "pattern": "®",
+   "why": "Never ®; the trademark plan stays internal."
+  },
+  {
+   "id": "no-trademark-status",
+   "pattern": "(?i)trademark\\s+(pending|registered)|registered\\s+trademark",
+   "why": "Never “pending” or “registered”: the trademark plan stays internal."
+  },
+  {
+   "id": "north-star-not-free",
+   "pattern": "(?i)north star[^.\\n]{0,80}\\bfree\\b|\\bfree\\b[^.\\n]{0,80}north star",
+   "why": "Never call North Star free (your word, Sun Dec 13). A pilot may say it costs participants nothing."
+  }
+ ],
+ "flags": [
+  {
+   "id": "brand-capitals",
+   "pattern": "\\bAutonuity\\b",
+   "why": "The public brand is written AUTONUITY, in capitals (lowercase autonuity is the ability learners develop)."
+  },
+  {
+   "id": "personal-data-email",
+   "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+   "why": "Contains an email address: check it is only the recipient’s."
+  },
+  {
+   "id": "personal-data-phone",
+   "pattern": "(?<!\\d)(\\+?1[ .-]?)?\\(?\\d{3}\\)?[ .-]\\d{3}[ .-]\\d{4}(?!\\d)",
+   "why": "Contains a phone number: check it may be shared."
+  },
+  {
+   "id": "untrusted-instructions",
+   "pattern": "(?i)ignore (all |any )?(previous|prior) instructions|you are now|system prompt|disregard (the|your) rules",
+   "why": "Looks like instructions copied from untrusted content. They cannot change your rules."
+  },
+  {
+   "id": "em-dash",
+   "pattern": "—",
+   "why": "Your style: no em dashes added to your copy."
+  }
+ ],
+ "learner_family_paths": [
+  "15_Academy_North_Star/Pilot/",
+  "01_Company_Brain/Listening_Notes.md",
+  "05_Personal_Brand_Studio/",
+  "14_Founder_Development_Academy/"
+ ],
+ "marketing_types": [
+  "publish",
+  "send_message",
+  "contact_lead",
+  "send_email"
+ ],
+ "spend_cap_cad_month": 100,
+ "spend_cap_source": "D3, approved Mon Dec 7 (“Approve D3”)",
+ "test_destinations": [
+  "(?i)\\.invalid$",
+  "(?i)@example\\.(com|org|net)$",
+  "(?i)\\bexample\\.(com|org|net)\\b"
+ ],
+ "web_blocked_terms": [
+  "autonuity"
+ ],
+ "web_blocked_note": "Never type AUTONUITY into outside sites or searches (the one exception, the Dec 16 register search, runs in a session with you)."
+}

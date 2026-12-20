@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "updated": "2026-12-18T12:14:02-05:00",
+ "note": "Scheduled Claude sessions (public copy: the private history notes are removed). They run only while the Claude app is open and the Mac is awake; the prompt files are private and not included.",
+ "items": [
+  {
+   "id": "weekly-ceo-meeting",
+   "title": "Weekly CEO meeting",
+   "when": "Sundays at about 17:21 Toronto time, from Sun Dec 20",
+   "agents": [
+    "cos",
+    "cro",
+    "marketing",
+    "cfo",
+    "clo",
+    "cto",
+    "research",
+    "legal",
+    "security",
+    "cx",
+    "inbox"
+   ],
+   "prompt": "02_Workforce/Schedules/Weekly_CEO_Meeting_prompt.md",
+   "created": true,
+   "enabled": true,
+   "tested": false,
+   "task_id": "autonuity-weekly-ceo-meeting",
+   "cron": "10 17 * * 0",
+   "mode": "Auto"
+  },
+  {
+   "id": "daily-brief",
+   "title": "Daily brief",
+   "when": "Weekdays at about 07:46 Toronto time, from Mon Dec 14",
+   "agents": [
+    "cos"
+   ],
+   "prompt": "02_Workforce/Schedules/Daily_Brief_prompt.md",
+   "created": true,
+   "enabled": true,
+   "tested": true,
+   "task_id": "autonuity-daily-brief",
+   "cron": "40 7 * * 1-5",
+   "mode": "Auto"
+  },
+  {
+   "id": "inbox-check",
+   "title": "Inbox check",
+   "when": "Weekdays about 08:00 and 13:00 Toronto time, once a mailbox is connected",
+   "agents": [
+    "inbox"
+   ],
+   "prompt": "02_Workforce/Schedules/Inbox_Check_prompt.md",
+   "created": false,
+   "enabled": false,
+   "tested": false
+  },
+  {
+   "id": "business-development",
+   "title": "Business development",
+   "when": "Weekdays at about 09:25 Toronto time, from Fri Dec 18",
+   "agents": [
+    "cos",
+    "cro",
+    "partnerships",
+    "legal"
+   ],
+   "prompt": "02_Workforce/Schedules/Business_Development_prompt.md",
+   "enabled": true,
+   "task_id": "autonuity-business-development",
+   "cron": "20 9 * * 1-5",
+   "created": true,
+   "tested": false,
+   "mode": "not saved: runs start in the app default and may pause to ask until you set a mode with Edit on the task page"
+  },
+  {
+   "id": "team-work-session",
+   "title": "Team work session",
+   "when": "Weekdays at about 14:31 Toronto time",
+   "agents": [
+    "cos",
+    "any team member who owns the work"
+   ],
+   "prompt": "02_Workforce/Schedules/Team_Work_Session_prompt.md",
+   "enabled": true,
+   "task_id": "autonuity-team-work-session",
+   "cron": "30 14 * * 1-5",
+   "created": true,
+   "tested": false,
+   "mode": "not saved: runs start in the app default and may pause to ask until you set a mode with Edit on the task page"
+  }
+ ]
+}

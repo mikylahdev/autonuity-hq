@@ -1,0 +1,60 @@
+/* =============================================================================
+   AUTONUITY™ HQ · income screens · v1 · Tue Dec 15, 2026
+   Only what hq.css and hq-team.css do not already provide: tabs, expandable
+   lists, small state labels and the figure strip. Same tokens, same look.
+   ============================================================================= */
+.inc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px;font-size:13px;color:var(--ink-3)}
+.inc-meta b{color:var(--ink-2);font-weight:600}
+.inc-pri{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:p}
+.inc-pri > li{counter-increment:p;display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:start;padding:14px 16px;border:1px solid rgba(var(--ib),.13);border-radius:14px;background:rgba(224,248,255,.025)}
+.inc-pri > li::before{content:counter(p);display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line-2);border-radius:50%;font:600 12px/1 var(--mono);color:var(--blue)}
+.inc-pri b{display:block;color:var(--white);font-weight:600}
+.inc-pri .row-m{margin-top:4px}
+.inc-pri .inc-act{margin-top:6px;font-size:13.5px;color:var(--ink-2)}
+.inc-pri .btn{min-height:30px;padding:0 12px;font-size:12px}
+.inc-lists{display:grid;gap:8px;margin-top:18px}
+.inc-more{border:1px solid rgba(var(--ib),.13);border-radius:12px;background:rgba(1,8,25,.22)}
+.inc-more > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;cursor:pointer;list-style:none;color:var(--ink);font-weight:600;font-size:14px;border-radius:12px}
+.inc-more > summary::-webkit-details-marker{display:none}
+.inc-more > summary::after{content:"Show";font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.inc-more[open] > summary::after{content:"Hide"}
+.inc-more > summary .n{margin-left:auto;font:600 12px/1 var(--mono);color:var(--blue)}
+.inc-more > div{padding:0 14px 12px}
+.inc-more .rows .row{padding:9px 0}
+.inc-tag{display:inline-block;padding:1px 7px;border:1px solid rgba(224,248,255,.3);border-radius:6px;font:600 10.5px/1.5 var(--sans);letter-spacing:.04em;color:var(--ink-2);white-space:nowrap}
+.inc-tag.ok{border-color:rgba(var(--ib),.55);color:var(--blue)}
+.inc-tag.warn{border-color:rgba(224,248,255,.7);color:var(--white);border-style:double;border-width:3px;padding:0 5px}
+.inc-tag.off{border-style:dashed;color:var(--ink-3)}
+.inc-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:4px;border:1px solid var(--line);border-radius:16px;background:rgba(1,8,25,.42)}
+.inc-tabs [role="tab"]{min-height:32px;padding:0 14px;border:1px solid transparent;border-radius:12px;background:none;color:var(--ink-2);font:600 12.5px/1 var(--sans);cursor:pointer}
+.inc-tabs [role="tab"]:hover{color:var(--white);background:rgba(var(--ib),.08)}
+.inc-tabs [role="tab"][aria-selected="true"]{color:var(--white);background:rgba(var(--ib),.18);border-color:var(--line-2)}
+.inc-panel[hidden]{display:none}
+.inc-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 16px}
+.inc-figs .fig{padding:13px 15px}
+.inc-figs .fig dd{font-size:24px}
+.inc-figs .fig dd small{font-size:12px}
+.inc-note{margin:12px 0 0;font-size:13px;color:var(--ink-3)}
+.inc-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.tm-table.inc-t td.num,.tm-table.inc-t th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tm-table.inc-t td.nw{white-space:nowrap}
+.tm-table.inc-t[data-t=plan] th,.tm-table.inc-t[data-t=plan] td{padding-left:7px;padding-right:7px}
+.tm-table.inc-t[data-t=plan] th{letter-spacing:.08em}
+.tm-table.inc-t tr.sum td{border-top:1px solid var(--line-2);color:var(--white);font-weight:600}
+.inc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.inc-chips .chip b{font-family:var(--mono);color:var(--blue)}
+.inc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.inc-two{grid-template-columns:1fr}.inc-pri > li{grid-template-columns:30px 1fr}.inc-pri > li .btn{grid-column:2}}
+
+/* Money made on Today (Thu Dec 17, 2026): managed by your Chief Revenue Officer; shown in the simple view too */
+.mm-card{margin:0 0 18px}
+.mm-big{margin:6px 0 0;font:500 clamp(26px,3vw,34px)/1.15 var(--display);letter-spacing:-.01em;color:var(--white)}
+.mm-say{margin:6px 0 16px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.mm-bar-wrap{max-width:640px}
+.mm-bar-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:6px;font-size:13.5px;color:var(--ink-2)}
+.mm-bar-head b{color:var(--white);font-weight:600}
+.mm-bar{position:relative;height:10px;border-radius:999px;background:rgba(224,248,255,.07);border:1px solid var(--line);overflow:hidden}
+.mm-bar i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,rgba(var(--electric),.9),rgb(var(--cyan)));box-shadow:0 0 14px rgba(var(--cyan),.45)}
+.mm-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-more .inc-figs{margin:12px 0 4px}
+.mm-more .inc-note{margin:8px 0 0}

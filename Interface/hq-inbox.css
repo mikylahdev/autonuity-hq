@@ -1,0 +1,225 @@
+/* =============================================================================
+   AUTONUITY™ HQ · Inbox · v1 · Mon Dec 14, 2026
+   The Inbox area, the Team directory and the Rename control on a profile. Uses the HQ's own tokens and components
+   (hq.css: .glass .card .btn .chip .tag .count .vh); this file adds only their layout. One calm accent, the brand cyan.
+   ============================================================================= */
+.ib{display:grid;gap:14px}
+.ib-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.ib-secs{display:flex;flex-wrap:wrap;gap:6px}
+.ib-sec{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:rgba(1,8,25,.42);
+  color:var(--ink-2);font:600 12.5px/1 var(--sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.ib-sec:hover{color:var(--white);border-color:var(--line-2)}
+.ib-sec:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ib-sec[aria-pressed="true"]{background:rgba(var(--ib),.18);border-color:rgba(var(--ib),.6);color:var(--white)}
+.ib-sec.is-decide{border-color:rgba(224,248,255,.45);color:var(--white)}
+.ib-n{min-width:18px;padding:3px 6px;border-radius:999px;background:rgba(224,248,255,.1);font:600 11px/1 var(--mono);text-align:center;font-variant-numeric:tabular-nums}
+.ib-sec[aria-pressed="true"] .ib-n{background:var(--white);color:var(--navy)}
+.ib-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ib-tools input[type=search]{width:300px;max-width:100%;height:36px;box-sizing:border-box;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;
+  background:rgba(1,8,25,.45);color:var(--ink);font:inherit;font-size:14px}
+.ib-tools input[type=search]::placeholder{color:var(--ink-3)}
+.ib-tools input[type=search]:focus{outline:2px solid var(--blue);outline-offset:1px}
+.ib-sum{margin:0;font-size:14px;color:rgba(224,248,255,.95);text-shadow:0 1px 14px rgba(1,8,25,.55)}
+.ib-main{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:18px;align-items:start}
+
+/* The list of conversations */
+.ib-list{position:sticky;top:18px;max-height:calc(100vh - 120px);overflow:auto;padding:8px;scrollbar-width:thin}
+.ib-rows{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ib-rows .empty{padding:18px 14px}
+.ib-row{display:flex;gap:12px;width:100%;padding:12px;border:1px solid transparent;border-radius:12px;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;
+  transition:background .2s,border-color .2s}
+.ib-row:hover{background:rgba(224,248,255,.045)}
+.ib-row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.ib-row[aria-current="true"]{background:rgba(var(--ib),.14);border-color:rgba(var(--ib),.42)}
+.ib-row.is-pending{border-style:dashed;border-color:var(--line-2)}
+.ib-row-b{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+.ib-row-top{display:flex;align-items:baseline;gap:10px}
+.ib-who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px;font-weight:600;color:var(--ink-2)}
+.ib-row.is-unread .ib-who{color:var(--white)}
+.ib-time{flex:none;font:500 11.5px/1 var(--mono);color:var(--ink-3)}
+.ib-row.is-unread .ib-time{color:var(--blue)}
+.ib-pos{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--ink-3)}
+.ib-subj{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13.5px;color:var(--ink-2)}
+.ib-row.is-unread .ib-subj{color:var(--white);font-weight:600}
+.ib-dot{display:inline-block;width:8px;height:8px;margin:0 7px 1px 0;vertical-align:middle;border-radius:50%;background:var(--blue);box-shadow:0 0 10px rgba(var(--ib),.8)}
+.ib-prev{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.ib-flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ib-pin{display:inline-flex;align-items:center;gap:5px;font:600 11px/1 var(--sans);color:var(--blue)}
+.ib-pin svg{width:12px;height:12px}
+
+/* Profile icons: initials in a circle; a group shows two, a department its number */
+.ib-av{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;box-sizing:border-box;border:1px solid rgba(var(--ib),.45);border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,rgba(var(--ib),.34),rgba(9,30,48,.92));color:var(--white);font:600 15px/1 var(--sans)}
+.ib-av.is-you{border-color:transparent;background:var(--blue);color:var(--navy)}
+.ib-av svg{width:16px;height:16px}
+.ib-av.is-dept{border-style:dashed;font:600 12px/1 var(--mono)}
+.ib-av.is-group{display:inline-flex;justify-content:center;gap:1px;font-size:12px}
+.ib-av.is-group i{font-style:normal}
+
+/* One conversation */
+.ib-pane{min-height:440px;padding:22px 24px 24px}
+.ib-head{display:grid;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ib-back{display:none;justify-self:start}
+.ib-head-who{display:flex;align-items:center;gap:14px;min-width:0}
+.ib-head-who .ib-av{width:46px;height:46px;font-size:17px}
+.ib-head h2{margin:0;font:400 21px/1.25 var(--display);letter-spacing:-.01em;color:var(--white)}
+.ib-head-m{margin:3px 0 0;font-size:13px;color:var(--ink-3)}
+.ib-head-s{margin:0;font-size:14px;color:var(--ink-2)}
+.ib-head-s b{font-weight:600;color:var(--white)}
+.ib-head-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ib-head-acts .btn{min-height:30px;padding:0 12px;font-size:12.5px}
+.ib-head-acts .btn[aria-pressed="true"]{border-color:rgba(var(--ib),.6);color:var(--blue)}
+.ib-msgs{display:grid;gap:14px;max-height:min(60vh,720px);overflow:auto;padding:18px 2px;scrollbar-width:thin}
+.ib-msg{display:flex;align-items:flex-start;gap:12px}
+.ib-msg .ib-av{width:34px;height:34px;font-size:13.5px}
+.ib-msg-b{flex:1;min-width:0;max-width:72ch;padding:12px 16px;border:1px solid var(--line);border-radius:4px 16px 16px 16px;background:rgba(224,248,255,.035)}
+.ib-msg.is-you{flex-direction:row-reverse}
+.ib-msg.is-you .ib-msg-b{border-color:rgba(var(--ib),.32);border-radius:16px 4px 16px 16px;background:rgba(var(--ib),.12)}
+.ib-msg.is-pending .ib-msg-b{border-style:dashed}
+.ib-msg-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 6px;font-size:13px;color:var(--ink-3)}
+.ib-msg-h b{font-size:14px;font-weight:600;color:var(--white)}
+.ib-msg-h time{font:500 11.5px/1 var(--mono)}
+.ib-kind{padding:2px 7px;border:1px solid var(--line-2);border-radius:6px;font:600 10.5px/1.4 var(--sans);letter-spacing:.05em;color:var(--ink-2)}
+.ib-k{margin:0 0 6px;font-size:13.5px;color:var(--ink-2)}
+.ib-k b{color:var(--white)}
+.ib-text{font-size:14.5px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.ib-text p,.ib-text ul,.ib-text ol{margin:0 0 8px}
+.ib-text > :last-child{margin-bottom:0}
+.ib-text ul,.ib-text ol{padding-left:20px}
+.ib-text code{font:13px/1.4 var(--mono);color:var(--blue)}
+.ib-text hr{margin:10px 0;border:0;border-top:1px solid var(--line)}
+.ib-pending{margin:8px 0 0;font-size:13px;color:var(--ink-2)}
+.ib-pending b{color:var(--white)}
+.ib-state{margin:0 0 6px;padding:10px 14px;border:1px dashed var(--line-2);border-radius:12px;font-size:13.5px;color:var(--ink-2)}
+
+/* Writing: message, question, task or update request */
+.ib-compose{padding-top:14px;border-top:1px solid var(--line)}
+.ib-types,.ib-modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;border:0}
+.ib-modes{margin-top:16px}
+.ib-type{position:relative;display:inline-flex}
+.ib-type input{position:absolute;width:1px;height:1px;opacity:0}
+.ib-type span{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s}
+.ib-type span:hover{color:var(--white)}
+.ib-type input:checked + span{border-color:rgba(var(--ib),.6);background:rgba(var(--ib),.18);color:var(--white)}
+.ib-type input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.ib-compose textarea,.ib-to input,.ib-to select{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line-2);border-radius:12px;background:rgba(1,8,25,.45);
+  color:var(--ink);font:inherit;font-size:14.5px}
+.ib-compose textarea{min-height:92px;resize:vertical}
+.ib-compose textarea::placeholder,.ib-to input::placeholder{color:var(--ink-3)}
+.ib-compose textarea:focus,.ib-to input:focus,.ib-to select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.ib-saved{align-self:center;font-size:12.5px;color:var(--ink-3)}
+.ib-note{margin:10px 0 0;font-size:12.5px;color:var(--ink-3)}
+.ib-to{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin:4px 0 12px;font-size:13px;color:var(--ink-3)}
+.ib-to-l{grid-column:1/-1;margin:0}
+.ib-pick{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;max-height:260px;overflow:auto;padding:2px}
+.ib-pick-i{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink-2);cursor:pointer}
+.ib-pick-i b{font-weight:600;color:var(--white)}
+.ib-pick-i:has(input:checked){border-color:rgba(var(--ib),.6);background:rgba(var(--ib),.12)}
+.ib-pick-i input{accent-color:var(--blue)}
+.ib-empty{display:grid;place-content:center;justify-items:center;gap:8px;min-height:380px;text-align:center}
+.ib-empty h2{margin:0;font:400 21px/1.25 var(--display);color:var(--white)}
+.ib-empty p{margin:0;color:var(--ink-2)}
+.ib-foot{margin:2px 0 0;max-width:92ch;font-size:13px;color:rgba(224,248,255,.9);text-shadow:0 1px 14px rgba(1,8,25,.55)}
+.ib-foot b{color:var(--white)}
+.ib-link{color:var(--white);text-decoration:none}
+.ib-link:hover{color:var(--blue)}
+
+/* The unread count beside Inbox stays still: one pulsing badge (Approvals) is enough */
+.nav .count.ib-count::after{content:none}
+
+/* Team: the directory */
+.ib-dir{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ib-dir-i{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:rgba(224,248,255,.03)}
+.ib-dir-b{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ib-dir-b b{font-size:15px;font-weight:600;color:var(--white)}
+.ib-dir-b > span{font-size:13px;color:var(--ink-2)}
+.ib-dir-b .ib-dir-d{font-size:12px;color:var(--ink-3)}
+.ib-dir-i .btn{min-height:30px;padding:0 12px;font-size:12.5px}
+
+/* Team: Rename on a profile */
+.tm-rename{margin-top:14px}
+.tm-rename summary{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;font:600 12.5px/1 var(--sans);color:var(--ink-2);
+  cursor:pointer;list-style:none}
+.tm-rename summary::-webkit-details-marker{display:none}
+.tm-rename summary:hover,.tm-rename[open] summary{color:var(--white);border-color:rgba(var(--ib),.6)}
+.tm-rename summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tm-rename-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.tm-rename-b label{width:100%;font-size:12.5px;color:var(--ink-3)}
+.tm-rename-b input{flex:1;min-width:150px;height:34px;box-sizing:border-box;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:rgba(1,8,25,.45);color:var(--ink);font:inherit;font-size:14px}
+.tm-rename-b input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.tm-rename-n{margin:8px 0 0;font-size:12.5px;color:var(--ink-3)}
+
+/* Narrower windows: the list, then one conversation at a time */
+@media (max-width:1000px){
+  .ib-main{grid-template-columns:minmax(0,1fr)}
+  .ib-list{position:static;max-height:none}
+  .ib.is-reading .ib-list{display:none}
+  .ib:not(.is-reading) .ib-pane{display:none}
+  .ib-back{display:inline-flex}
+  .ib-msgs{max-height:none}
+}
+@media (max-width:760px){
+  .ib-tools{width:100%}
+  .ib-tools input[type=search]{flex:1;width:auto}
+  .ib-pane{padding:18px}
+  .ib-to{grid-template-columns:minmax(0,1fr)}
+  .ib-msg .ib-av{display:none}
+  .ib-msg-b{max-width:none}
+}
+
+/* Your executive communication standard (Wed Dec 16, 2026): answers as buttons under the newest message, and the rest folded
+   behind View Details. */
+.ib-opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.ib-opt{height:34px;padding:0 16px;border-radius:999px;font-size:13.5px}
+.ib-opt:first-child{border-color:rgba(var(--ib),.6);background:rgba(var(--ib),.16);color:var(--white)}
+.ib-opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ib-opt-note{margin:6px 0 0;font-size:12.5px;color:var(--ink-3)}
+.ib-more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.ib-more > summary{cursor:pointer;width:max-content;font:600 12.5px/1.6 var(--sans);color:var(--blue);list-style:none}
+.ib-more > summary::-webkit-details-marker{display:none}
+.ib-more > summary::after{content:" ›";display:inline-block;transition:transform .2s}
+.ib-more[open] > summary::after{transform:rotate(90deg)}
+.ib-more > summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.ib-more > .ib-text{margin-top:8px;font-size:14px;color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){.ib-more > summary::after{transition:none}}
+
+/* Attachments (Thu Dec 17, 2026): on your draft, with Remove; on a filed message, each opens in the HQ app */
+.ib-atts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px;padding:0}
+.ib-att{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:6px 10px;border:1px solid var(--line-2);border-radius:12px;background:rgba(1,8,25,.42);font-size:13px;color:var(--ink)}
+.ib-att svg{flex:none;width:14px;height:14px}
+.ib-att a{display:inline-flex;align-items:center;gap:7px;min-width:0;color:var(--blue);text-decoration:none}
+.ib-att a:hover span{text-decoration:underline}
+.ib-att span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib-att-m{flex:none;font-size:12px;color:var(--ink-3)}
+.ib-att-x{flex:none;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:rgba(224,248,255,.08);color:var(--ink-2);font:16px/1 var(--sans);cursor:pointer}
+.ib-att-x:hover{background:rgba(224,248,255,.18);color:var(--white)}
+.ib-atts.is-filed{margin:10px 0 4px}
+.ib-k svg{width:13px;height:13px;vertical-align:-2px}
+
+/* Two inboxes · Thu Dec 17, 2026: 01 My Inbox and 02 Staff Inbox, For Your Review, filters, and the HQ's own lines */
+.ib-boxes{display:flex;flex-wrap:wrap;gap:8px}
+.ib-box{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px;border:1px solid var(--line);border-radius:14px;background:rgba(1,8,25,.42);
+  color:var(--ink-2);font:600 14px/1 var(--sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.ib-box:hover{color:var(--white);border-color:var(--line-2)}
+.ib-box:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ib-box[aria-selected="true"]{background:rgba(var(--ib),.18);border-color:rgba(var(--ib),.6);color:var(--white)}
+.ib-box-k{font:600 11px/1 var(--mono);letter-spacing:.06em;color:var(--ink-3)}
+.ib-box[aria-selected="true"] .ib-box-k{color:var(--blue)}
+.ib-box[aria-selected="true"] .ib-n{background:var(--white);color:var(--navy)}
+.ib-box-l{margin:-4px 0 0;font-size:13.5px;color:rgba(224,248,255,.92);text-shadow:0 1px 14px rgba(1,8,25,.55)}
+.ib-filters{display:inline-flex;flex-wrap:wrap;gap:8px}
+.ib-filters:empty{display:none}
+.ib-filters select{height:36px;max-width:230px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;background:rgba(1,8,25,.45);
+  color:var(--ink);font:inherit;font-size:13.5px}
+.ib-filters select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.ib-msg-to{font-size:12.5px;color:var(--ink-3)}
+.ib-ev{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 0 50px;font-size:12.5px;color:var(--ink-3)}
+.ib-ev-k{padding:1px 6px;border:1px solid var(--line-2);border-radius:6px;font:600 10px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink-2)}
+.ib-ev time{font:500 11.5px/1 var(--mono)}
+.ib-ev a{color:var(--blue)}
+.ib-review{margin:0;padding:10px 14px;border:1px solid rgba(var(--ib),.45);border-radius:12px;background:rgba(var(--ib),.08);font-size:13.5px;color:var(--ink)}
+.ib-review b{color:var(--white)}
+.ib-review span{color:var(--ink-3);font-size:12.5px}
+@media (max-width:760px){.ib-ev{margin-left:0}.ib-box{height:38px;padding:0 14px}}
+.ib-tools .btn[hidden]{display:none}

@@ -1,0 +1,35 @@
+/* =============================================================================
+   AUTONUITY™ HQ · Costs · v1 · Fri Dec 18, 2026
+   Finance › Costs (Interface/hq-costs.js) and the fourth Profit tile on Revenue & Profitability. Uses the HQ's own tokens
+   and the shared form and status styles in hq-ops.css (.cm-f, .cm-status, .ops-*); status colours keep the legend.
+   ============================================================================= */
+.rv-row.rv-row-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.co-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 4px}
+.co-form{margin:12px 0 4px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(1,8,25,.35);display:grid;gap:12px}
+.co-form .eyebrow{margin:0}
+.co-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr) minmax(0,.8fr) minmax(0,1.6fr);gap:10px}
+.co-form select{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(1,8,25,.5);color:var(--white);font:500 15px/1.4 var(--sans);letter-spacing:0;text-transform:none;color-scheme:dark}
+.co-form select:focus{outline:2px solid rgba(var(--ib),.7);outline-offset:1px}
+.co-often{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0;padding:0;border:0;font-size:14.5px;color:var(--ink-2)}
+.co-often label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.co-often input{accent-color:var(--blue)}
+.co-receipt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.co-acts{display:flex;flex-wrap:wrap;gap:8px}
+.co-list{list-style:none;margin:6px 0 0;padding:0}
+.co-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto auto;align-items:start;gap:4px 14px;padding:11px 0;border-top:1px solid var(--line-2)}
+.co-row:first-child{border-top:0}
+.co-day{font-size:13.5px;color:var(--ink-3);padding-top:2px}
+.co-what{display:grid;gap:3px;min-width:0}
+.co-what b{font-weight:600;color:var(--white);overflow-wrap:anywhere}
+.co-what .ops-muted{font-size:13px}
+.co-tags{display:flex;flex-wrap:wrap;gap:6px}
+.co-amt{white-space:nowrap;text-align:right}
+.co-row-acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.co-row-acts .btn{min-height:30px;padding:0 12px;font-size:12.5px}
+.co-row.is-out{opacity:.62}
+.co-row.is-corrected .co-amt{text-decoration:line-through;text-decoration-thickness:1px}
+.co-fix{grid-column:1/-1;margin-top:8px;padding:12px 14px;border:1px solid rgba(var(--st-attn),.45);border-radius:12px;background:rgba(var(--st-attn),.06);display:grid;gap:10px}
+.co-fix p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.co-foot{margin-top:12px;font-size:12.5px}
+@media (max-width:1000px){.rv-row.rv-row-4{grid-template-columns:repeat(2,minmax(0,1fr))}.co-grid{grid-template-columns:1fr 1fr}.co-f-what{grid-column:1/-1}}
+@media (max-width:640px){.rv-row.rv-row-4,.co-grid{grid-template-columns:1fr}.co-row{grid-template-columns:1fr auto}.co-day,.co-row-acts{grid-column:1/-1}.co-row-acts{justify-content:flex-start}}

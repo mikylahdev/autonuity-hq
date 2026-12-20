@@ -1,0 +1,186 @@
+/* =============================================================================
+   AUTONUITY™ HQ · Boardroom · v1 · Thu Dec 17, 2026
+   The Boardroom area. Uses the HQ's own tokens and components (hq.css: .glass .btn .btn-primary .btn-ghost .eyebrow .empty
+   .count .vh); this file adds only their layout, in the calm style of the Inbox and Drafts. One accent, the brand cyan.
+   ============================================================================= */
+.br{display:grid;gap:16px}
+.br h2,.br h3,.br h4{margin:0}
+.br-sub{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.br-hint{margin:0;font-size:12.5px;color:var(--ink-3)}
+.br-l{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.br-l small{font-weight:500;letter-spacing:0;text-transform:none}
+.br-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* ---------- The next meeting ---------- */
+.br-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 28px;padding:26px 28px}
+.br-hero>div:first-child{display:grid;gap:8px;max-width:760px}
+.br-hero h2{font:400 clamp(22px,2.4vw,30px)/1.2 var(--display);color:var(--white)}
+.br-hero.is-ready{border-color:rgba(var(--ib),.55);box-shadow:0 0 0 1px rgba(var(--ib),.18),0 24px 60px -30px rgba(var(--ib),.6)}
+.br-hero-acts{display:flex;flex-wrap:wrap;gap:8px}
+.br-live{display:flex;align-items:center;gap:9px;margin:0;font-size:13.5px;color:var(--white)}
+.br-pulse{position:relative;width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}
+.br-pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid rgba(var(--ib),.7);animation:br-pulse 1.8s var(--ease) infinite}
+@keyframes br-pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.br-people{color:var(--ink-2)}
+
+/* ---------- Chips ---------- */
+.br-chip{display:inline-flex;align-items:center;padding:3px 9px;border:1px solid var(--line-2);border-radius:999px;background:rgba(224,248,255,.04);
+  font:600 11px/1.2 var(--sans);color:var(--ink);white-space:nowrap;vertical-align:1px}
+.br-chip.is-waiting_for_you{border-color:rgba(var(--ib),.7);background:rgba(var(--ib),.16);color:var(--white)}
+.br-chip.is-in_session,.br-chip.is-answering,.br-chip.is-called,.br-chip.is-closing{border-color:rgba(var(--ib),.45)}
+.br-chip.is-proposed{border-style:dashed}
+.br-chip.is-closed{border-color:rgba(120,220,170,.5)}
+.br-chip.is-cancelled{color:var(--ink-3)}
+
+/* ---------- Dashboard ---------- */
+.br-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:16px;align-items:start}
+.br-board{padding:16px 18px 20px;display:grid;gap:14px;min-width:0}
+.br-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.br-tab{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:rgba(1,8,25,.42);
+  color:var(--ink-2);font:600 12.5px/1 var(--sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.br-tab:hover{color:var(--white);border-color:var(--line-2)}
+.br-tab[aria-selected="true"]{background:rgba(var(--ib),.18);border-color:rgba(var(--ib),.6);color:var(--white)}
+.br-tab:focus-visible,.br-row:focus-visible,.br-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.br-n{min-width:18px;padding:3px 6px;border-radius:999px;background:rgba(224,248,255,.1);font:600 11px/1 var(--mono);text-align:center;font-variant-numeric:tabular-nums}
+.br-tab[aria-selected="true"] .br-n{background:var(--white);color:var(--navy)}
+.br-tabbody{display:grid;gap:12px;min-width:0}
+.br-rows{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.br-row{display:grid;gap:6px;width:100%;padding:13px 14px;border:1px solid transparent;border-radius:12px;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;
+  transition:background .2s,border-color .2s}
+.br-row:hover{background:rgba(224,248,255,.045);border-color:var(--line)}
+.br-row-t{font-size:15px;font-weight:600;color:var(--white);line-height:1.3}
+.br-row-m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12px;color:var(--ink-3)}
+.br-row-h{font-size:13px;color:var(--ink-2);line-height:1.45}
+.br-block{display:grid;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(1,8,25,.28)}
+.br-block header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.br-block h3{font:600 15px/1.3 var(--sans);color:var(--white)}
+.br-block header span:not(.ops-st){font-size:12px;color:var(--ink-3)}   /* Fri Dec 18, 2026 (section 13): the status pill keeps the legend's colour */
+.br-block .btn{justify-self:start}
+.br-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.br-list li,.br-sec li{display:grid;gap:3px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.br-list li b,.br-sec li b{color:var(--white);font-weight:600}
+.br-list small,.br-sec small{font-size:12px;color:var(--ink-3)}
+.br-h4{margin:8px 0 0;font:600 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.br-card{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:2px 9px;border:1px solid rgba(var(--ib),.5);border-radius:999px;
+  font:600 11.5px/1.4 var(--mono);color:var(--blue);text-decoration:none}
+.br-card:hover{background:rgba(var(--ib),.12)}
+.br-card.is-wait{border-style:dashed;color:var(--ink-2);font-family:var(--sans)}
+.br-link{padding:0;border:0;background:none;color:var(--blue);font:600 12px/1.4 var(--mono);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.br-table{width:100%;border-collapse:collapse;font-size:13px}
+.br-table th{padding:8px 10px;border-bottom:1px solid var(--line-2);font:600 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:left}
+.br-table td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:top}
+.br-table tr.is-late td{color:var(--white)}
+.br-table tr.is-late b{margin-left:6px;padding:1px 7px;border-radius:999px;background:rgba(255,190,120,.16);color:#FFD2A6;font-size:11px}
+.br-table tr.is-done td{color:var(--ink-3)}
+.br-side{display:grid;gap:16px}
+.br-avail,.br-about{padding:18px 20px;display:grid;gap:10px}
+.br-avail h3,.br-about h3{font:600 14px/1.3 var(--sans);color:var(--white)}
+.br-avail .btn{justify-self:start}
+.br-about p{margin:0;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.br-about b{color:var(--white)}
+.br-av-rows{display:grid;gap:8px}
+.br-av-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.br-av-row span{font-size:12.5px;color:var(--ink-3)}
+
+/* ---------- Fields ---------- */
+.br input[type=text],.br input[type=time],.br input[type=date],.br input[type=datetime-local],.br select,.br textarea{box-sizing:border-box;padding:8px 12px;
+  border:1px solid var(--line-2);border-radius:12px;background:rgba(1,8,25,.5);color:var(--ink);font:inherit;font-size:14px;color-scheme:dark}
+.br input:focus,.br select:focus,.br textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.br textarea{width:100%;resize:vertical;line-height:1.5}
+.br input::placeholder,.br textarea::placeholder{color:var(--ink-3)}
+.br input:disabled,.br textarea:disabled,.br select:disabled{opacity:.55}
+
+/* ---------- A meeting ---------- */
+.br-room{padding:24px 28px 28px;display:grid;gap:18px}
+.br-room-head{display:grid;gap:8px}
+.br-room-head h2{font:400 clamp(22px,2.4vw,30px)/1.2 var(--display);color:var(--white)}
+.br-room-head h2:focus{outline:none}
+.br-back{justify-self:start;margin-bottom:6px}
+.br-purpose{margin:4px 0 0;padding:12px 14px;border-left:2px solid rgba(var(--ib),.6);background:rgba(var(--ib),.06);border-radius:0 10px 10px 0;
+  font-size:14px;line-height:1.55;color:var(--ink)}
+.br-minutes{display:grid;gap:12px;padding:18px 20px;border:1px solid rgba(var(--ib),.4);border-radius:16px;background:linear-gradient(180deg,rgba(var(--ib),.08),rgba(1,8,25,.25))}
+.br-head{margin:0;font:400 19px/1.4 var(--display);color:var(--white)}
+.br-brief,.br-origin{display:grid;gap:12px;padding:18px 20px;border:1px solid var(--line-2);border-radius:16px;background:rgba(1,8,25,.32)}
+.br-brief{border-color:rgba(var(--ib),.4);background:linear-gradient(180deg,rgba(var(--ib),.07),rgba(1,8,25,.25))}
+.br-origin .btn{justify-self:start}
+.br-h3{margin:4px 0 0;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.br-entries{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.br-e{display:grid;gap:8px;padding:14px 16px;border:1px solid var(--line);border-left:2px solid rgba(var(--ib),.45);border-radius:4px 14px 14px 4px;background:rgba(1,8,25,.3)}
+.br-e header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.br-e header b{font-size:14.5px;color:var(--white)}
+.br-e header i{font-style:normal;font-size:12.5px;color:var(--ink-3)}
+.br-e header span{margin-left:auto;font-size:12px;color:var(--ink-3)}
+.br-e.is-you{border-left-color:var(--white);background:rgba(224,248,255,.06)}
+.br-e.is-agenda{border-left-color:rgba(var(--ib),.8)}
+.br-e.is-minutes{border-color:rgba(var(--ib),.4);border-left-color:var(--blue)}
+.br-e.is-hq{padding:8px 14px;border:1px dashed var(--line);border-left:1px dashed var(--line);background:none}
+.br-e.is-hq p{margin:0;font-size:12.5px;color:var(--ink-3)}
+.br-e.is-hq span{font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+/* Live Boardroom Discussions (Fri Dec 18, 2026): a pass is quiet; a summary and a position stand out a little */
+.br-e.is-pass{padding:6px 14px;border:0;background:none}
+.br-e.is-pass p{margin:0;font-size:12.5px;font-style:italic;color:var(--ink-3)}
+.br-e.is-pass span{font-style:normal;font-weight:600;color:var(--ink-2);margin-right:4px}
+.br-e.is-summary{border-color:rgba(var(--cyan),.4);border-left-color:rgb(var(--cyan))}
+.br-e.is-position{border-left-color:rgba(var(--cyan),.6)}
+.br-say{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink);white-space:pre-wrap}
+.br-to,.br-note{margin:0;font-size:12.5px;color:var(--ink-2)}
+.br-run{margin:0;font:500 11px/1.3 var(--mono);color:var(--ink-3);cursor:help}
+.br-agenda{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;color:var(--ink)}
+.br-agenda b{color:var(--white);font-weight:600}
+.br-agenda small{margin-left:6px;font-size:12px;color:var(--ink-3)}
+.br-agenda span{display:block;font-size:13px;color:var(--ink-2)}
+.br-sec{display:grid;gap:6px}
+.br-sec h4{font:600 10.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.br-sec p{margin:0;font-size:14px;line-height:1.55;color:var(--ink)}
+.br-sec ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.br-sec li{padding-left:14px;position:relative}
+.br-sec li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:rgba(var(--ib),.7)}
+.br-sec.is-out li{display:block}   /* where a meeting's outcomes went: one line each, its link in the sentence */
+.br-sec.is-done h4{color:rgba(150,230,190,.9)}
+.br-sec.is-decide h4{color:var(--blue)}
+.br-sec.is-decide li::before{background:var(--white)}
+.br-sec.is-concern h4,.br-sec.is-challenge h4{color:#FFD2A6}
+.br-sec.is-concern li::before{background:rgba(255,190,120,.8)}
+.br-sec.is-limit p{color:var(--ink-2);font-size:13px}
+.br-sec.is-money p,.br-money{color:rgba(170,240,205,.95)}
+.br-sec.is-out{padding-top:10px;border-top:1px solid var(--line)}
+.br-say-form,.br-assign{display:grid;gap:8px;padding:16px;border:1px solid var(--line-2);border-radius:16px;background:rgba(1,8,25,.38)}
+.br-say-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.br-say-row input[type=text]{flex:1 1 260px}
+.br-ask{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}
+.br-ask label,.br-members label,.br-all,.br-kind label{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.br-ask label{padding:5px 10px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--ink-2)}
+.br-ask label:has(input:checked){border-color:rgba(var(--ib),.6);background:rgba(var(--ib),.14);color:var(--white)}
+.br-ask input,.br-members input,.br-all input,.br-kind input{accent-color:var(--blue)}
+
+/* ---------- Call a meeting ---------- */
+.br-call{padding:24px 28px 28px}
+.br-call form{display:grid;gap:12px;max-width:860px}
+.br-call header{display:grid;gap:6px}
+.br-call h2{font:400 clamp(22px,2.4vw,28px)/1.2 var(--display);color:var(--white)}
+.br-call h2:focus{outline:none}
+.br-call input[type=text]{width:100%}
+.br-call fieldset{margin:0;padding:0;border:0;display:grid;gap:8px}
+.br-kind{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.br-kind legend,.br-who legend{margin-bottom:8px}
+.br-kind label{align-items:flex-start;padding:12px 14px;border:1px solid var(--line-2);border-radius:14px;background:rgba(1,8,25,.35)}
+.br-kind label:has(input:checked){border-color:rgba(var(--ib),.65);background:rgba(var(--ib),.12)}
+.br-kind label span{display:grid;gap:3px;font-size:13px;color:var(--ink-2)}
+.br-kind label b{font-size:14px;color:var(--white)}
+.br-members{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.br-members label{padding:8px 10px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;color:var(--ink)}
+.br-members label span{display:grid;gap:1px}
+.br-members label small{font-size:11.5px;color:var(--ink-3)}
+.br-members label:has(input:checked){border-color:rgba(var(--ib),.6);background:rgba(var(--ib),.12)}
+.br-members label:has(input:disabled){opacity:.5}
+.br-all{font-size:13.5px;font-weight:600;color:var(--white)}
+.br-est{margin:0;padding:10px 12px;border-radius:12px;background:rgba(224,248,255,.05);font-size:13px;line-height:1.5;color:var(--ink-2)}
+.br-when[hidden]{display:none}
+
+/* ---------- The sidebar count ---------- */
+.nav .count.br-count::after{content:none}
+
+@media (max-width:1100px){.br-grid{grid-template-columns:1fr}.br-side{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+@media (max-width:640px){.br-hero,.br-room,.br-call{padding:20px}.br-e header span{margin-left:0;width:100%}.br-table{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.br-pulse::after{animation:none}}
+.os-reduce .br-pulse::after{animation:none}

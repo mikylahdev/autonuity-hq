@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Compiled helpers and app builds (build them locally, see README)
+02_Workforce/tools/builders/brief_pdf/render_pdf
+*.app/
+
+# Local Claude Code settings (copy .claude/settings.example.json)
+.claude/settings.json
+.claude/settings.local.json
+.claude/agents/
+
+# Runtime records written by the tools: never commit real data
+02_Workforce/.workforce.lock
+02_Workforce/Work/
+02_Workforce/Runs/
+02_Workforce/*/Runs/
+02_Workforce/*/started.log
+02_Workforce/*/state.json
+02_Workforce/Performance/
+02_Workforce/System_Health/
+02_Workforce/Voices/proposed.json
+02_Workforce/Voices/saved.json
+13_Human_Approval_Centre/
+*.tmp~
+*.jsonl
+
+# Note: Interface/hq-workforce.js, hq-data.js and the *-data.js files are fictional samples here.
+# Running the tools against real records rewrites them: do not commit those versions.

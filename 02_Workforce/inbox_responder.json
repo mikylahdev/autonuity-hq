@@ -1,0 +1,13 @@
+{
+ "enabled": false,
+ "attempts": 2,
+ "retry_wait_seconds": 60,
+ "timeout_seconds": 480,
+ "budget_usd": 3,
+ "staff_enabled": false,
+ "staff_runs_per_day": 20,
+ "approved": "Tue Dec 15, 2026: the founder chose \"Yes, build it (Recommended)\" for automatic Inbox replies.",
+ "note": "Switch: with enabled true, each message the founder files in the Inbox starts inbox_responder.py, which answers it as the team member it is for, reading HQ text files only. Set enabled to false to stop it; nothing else changes. attempts: tries per message; timeout_seconds: time limit per try; budget_usd: the most one try may use of the Claude plan, as the claude command counts it. staff_enabled: a member answering may ask one colleague one question, or hand the message to one colleague, in the Staff Inbox; each colleague run is a separate read-only run like a reply. staff_runs_per_day: the most colleague and routed-task runs in one day. With staff_enabled false, members answer alone, as before Dec 17.",
+ "staff_approved": "Thu Dec 17, 2026: the founder asked for it in chat: “Please implement a two-inbox communication system within AUTONUITY HQ.” … “Implement genuine agent-to-agent communication and automatic task routing within the available technical capabilities.”",
+ "public_copy_note": "Public copy: switched off by default, so nothing starts a Claude run until you turn it on."
+}

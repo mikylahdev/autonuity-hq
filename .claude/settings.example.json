@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "/usr/bin/python3 -I -B \"$CLAUDE_PROJECT_DIR/02_Workforce/tools/inbox_waiting.py\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 20,
+            "command": "/bin/sh \"$CLAUDE_PROJECT_DIR/02_Workforce/tools/preaction_check.sh\"",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}
